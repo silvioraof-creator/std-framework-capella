@@ -37,7 +37,7 @@ sys.path.insert(0, str(STD / "scripts"))
 from std_cve_property_updater import calculate_impact_assessment  # noqa: E402
 from fix_std_thesis_alignment import platform_only  # noqa: E402
 
-GROUP = "CVE_Vulnerability_Properties"
+GROUP = "STD_Framework.CVE_Vulnerability"  # PVMT group since 30/11/2026 (was CVE_Vulnerability_Properties)
 
 
 def grouped(pc) -> dict:
@@ -84,7 +84,7 @@ def main() -> int:
             if pv is None:
                 print(f"[ABORT] {cid} has no {key}; nothing written")
                 return 1
-            if pv.value == value:
+            if str(pv.value) == value:  # P09 is a float in the PVMT group, the target a string
                 print(f"  [=] {cid}.{key} = {value[:60]}")
                 continue
             print(f"  [~] {cid}.{key}: {str(pv.value)[:40]} -> {value[:60]}{'...' if len(value) > 60 else ''}")

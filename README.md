@@ -66,12 +66,10 @@ Algorithm 2, step 2, mapping of the corpus onto properties P06 to P10 of the phy
 python scripts/build/fix_pa_cve_from_corpus.py
 ```
 
-The default is a dry run. The script was run on 17 November 2026, when the STD groups were plain property groups named
-`CVE_Vulnerability_Properties`. On 30 November 2026 the groups became PVMT groups (`STD_Framework.CVE_Vulnerability`)
-with the same values, so on the published model the script reports that the group is absent. Changing the constant
-`GROUP` to `STD_Framework.CVE_Vulnerability` makes the dry run compare the model with the corpus: P06, P07, P08 and P10
-match on the four components, and P09 differs only in type (a PVMT Float against the text the script writes). Do not
-use `--apply`: saving through `capellambse` 0.7.12 duplicated PVMT values on a test copy.
+The default is a dry run. The script was run on 17 November 2026, when the STD groups were plain property groups; on
+30 November 2026 they became PVMT groups (`STD_Framework.CVE_Vulnerability`) with the same values, and the script reads
+the PVMT group. On the published model the dry run reports 0 changes: P06 to P10 match the corpus on the four
+components. Do not use `--apply`: saving through `capellambse` 0.7.12 duplicated PVMT values on a test copy.
 
 `std_cve_property_updater.py` is included because step 2 imports from it the STD rule (CVSS base score × software
 class weight × deployment environment). Its own command-line mode queries the NVD live with a generic CPE and is not the
