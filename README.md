@@ -40,7 +40,9 @@ python "Modelo_ARCADIA/5. STD/scripts/std_cve_impact_analyzer.py" \
   --cve-report "Modelo_ARCADIA/5. STD/data/std_cve_database_2026-07-19.json" --output reports/impact
 ```
 
-The console summary of the published model reads `CVEs analyzed: 37 (unresolved: 0)` and `Traceability chains: 95`.
+The console summary of the published model reads `CVEs analyzed: 33 (excluded, platform only: 4; unresolved: 0)` and
+`Traceability chains: 79`. The four excluded entries are those whose matched product the NVD lists only as a platform
+(`vulnerable=false`); the same predicate keeps them out of P06 in the model.
 
 Algorithm 1, security asset properties proposed for the logical and physical components:
 

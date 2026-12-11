@@ -25,8 +25,16 @@ Impact:
     construction as P07 (technical severity x criticality of what is affected),
     one level up. A capability without Criticality is not lowered.
 
+Corpus filter:
+    An entry whose matched product the NVD lists only as a platform for that
+    CVE (every cpeMatch of the product has vulnerable=false) is excluded before
+    tracing, with the same predicate that fills P06 in the model
+    (scripts/build/fix_std_thesis_alignment.platform_only). The report lists
+    the excluded entries.
+
 Sprint: Sprint 16 - Week 3
-Version: 3.0 (2026-10-08) - v2.0 lowered the impact one step per layer crossed,
+Version: 3.1 (2026-12-11) - platform-only entries excluded, as in P06.
+    3.0 (2026-10-08) - v2.0 lowered the impact one step per layer crossed,
     so every capability ended at LOW_MONITORING_ONLY whatever the CVE (88/88
     chains on the 2026-07-19 corpus). v2.0 replaced a hard-coded mock graph
     (v1.0) by the model.
@@ -55,6 +63,9 @@ try:
 except ImportError:
     print("ERROR: capellambse not installed. Install via: pip install capellambse")
     sys.exit(1)
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts" / "build"))
+from fix_std_thesis_alignment import platform_only  # noqa: E402  (the P06 filter)
 
 # ================================
 # Configuration
@@ -135,6 +146,7 @@ class ImpactAnalysisReport:
     cves_analyzed: int = 0
     traceability_chains: List[TraceabilityChain] = field(default_factory=list)
     unresolved: List[Dict[str, str]] = field(default_factory=list)
+    excluded: List[Dict[str, str]] = field(default_factory=list)
     mission_impacts: Dict[str, str] = field(default_factory=dict)
     performance_metrics: Dict[str, float] = field(default_factory=dict)
 
@@ -258,7 +270,17 @@ def analyze(cve_data: Dict, index: ModelIndex, report: ImpactAnalysisReport) -> 
     if entries is None:
         raise ValueError("CVE report has no 'cve_entries' list")
 
+    cache: Dict = {}
     for entry in entries:
+        if platform_only(entry, cache):
+            report.excluded.append(
+                {
+                    "cve_id": entry.get("cve_id", ""),
+                    "component_id": str(entry.get("arcadia_allocation", {}).get("pa")),
+                    "reason": "matched product listed by the NVD only as a platform (vulnerable=false)",
+                }
+            )
+            continue
         report.cves_analyzed += 1
         component_id = entry.get("arcadia_allocation", {}).get("pa")
         pc = index.components.get(component_id)
@@ -322,6 +344,7 @@ def generate_report(report: ImpactAnalysisReport, output_path: Path) -> None:
                 "cve_report_path": report.cve_report_path,
                 "summary": {
                     "cves_analyzed": report.cves_analyzed,
+                    "cves_excluded_platform_only": len(report.excluded),
                     "cves_unresolved": len(report.unresolved),
                     "traceability_chains": len(report.traceability_chains),
                     "chains_reaching_operational_capability": len(reaching_oc),
@@ -331,6 +354,7 @@ def generate_report(report: ImpactAnalysisReport, output_path: Path) -> None:
                     for c in report.traceability_chains
                 ],
                 "unresolved": report.unresolved,
+                "excluded": report.excluded,
                 "mission_impacts": report.mission_impacts,
                 "performance_metrics_ms": report.performance_metrics,
             },
@@ -348,6 +372,7 @@ def generate_report(report: ImpactAnalysisReport, output_path: Path) -> None:
 
         f.write("## Summary\n\n")
         f.write(f"- **CVEs analyzed**: {report.cves_analyzed}\n")
+        f.write(f"- **CVEs excluded (platform only)**: {len(report.excluded)}\n")
         f.write(f"- **CVEs without a model component**: {len(report.unresolved)}\n")
         f.write(f"- **Traceability chains**: {len(report.traceability_chains)}\n")
         f.write(f"- **Chains reaching an Operational Capability**: {len(reaching_oc)}\n\n")
@@ -361,6 +386,11 @@ def generate_report(report: ImpactAnalysisReport, output_path: Path) -> None:
                 f"{chain.hops[0].impact} ({chain.impact_source}) | "
                 f"{_chain_text(chain)} | {chain.hops[-1].layer} |\n"
             )
+
+        if report.excluded:
+            f.write("\n## Excluded (platform only)\n\n")
+            for item in report.excluded:
+                f.write(f"- {item['cve_id']} ({item['component_id']}): {item['reason']}\n")
 
         if report.unresolved:
             f.write("\n## Unresolved\n\n")
@@ -422,7 +452,10 @@ def main():
         generate_report(report, args.output)
 
         logger.info("=" * 60)
-        logger.info(f"CVEs analyzed: {report.cves_analyzed} (unresolved: {len(report.unresolved)})")
+        logger.info(
+            f"CVEs analyzed: {report.cves_analyzed} (excluded, platform only: {len(report.excluded)}; "
+            f"unresolved: {len(report.unresolved)})"
+        )
         logger.info(f"Traceability chains: {len(report.traceability_chains)}")
         logger.info(f"Reports: {args.output}")
         logger.info("=" * 60)
