@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this model, data or code, please cite the doctoral thesis below."
+title: "STD Framework: Integrating Cybersecurity Vulnerability Traceability into MBSE for Space Systems"
+authors:
+  - family-names: "Oliveira Filho"
+    given-names: "Silvio Roberto Assunção de"
+repository-code: "https://github.com/silvioraof-creator/std-framework-capella"
+type: thesis
+date-released: 2026-12-02
+references:
+  - type: thesis
+    title: "STD Framework: Integrating Cybersecurity Vulnerability Traceability into MBSE for Space Systems"
+    authors:
+      - family-names: "Oliveira Filho"
+        given-names: "Silvio Roberto Assunção de"
+    thesis-type: "Doctoral thesis (Electronic and Computer Engineering)"
+    institution:
+      name: "Instituto Tecnológico de Aeronáutica (ITA)"
+      city: "São José dos Campos"
+    year: 2026

@@ -1,0 +1,1493 @@
+{
+  "metadata": {
+    "schema_version": "2.1",
+    "generated_at": "2026-07-19T15:54:37.827674+00:00",
+    "snapshot_date": "2026-07-19",
+    "total_cves": 37,
+    "total_components": 3,
+    "counts_computed": true,
+    "severity_distribution": {
+      "HIGH": 14,
+      "LOW": 3,
+      "MEDIUM": 18,
+      "UNSCORED": 2
+    },
+    "scope_tier_distribution": {
+      "stack_derived": 37
+    },
+    "sources": [
+      "OSV.dev /v1/query",
+      "NVD API v2.0 /cves/2.0"
+    ],
+    "closure": {
+      "total": 14,
+      "by_scope_tier": {
+        "stack_derived": 14
+      }
+    },
+    "exclusions": [
+      {
+        "path": "01_academic_research/SLR_PRISMA/requirements.txt",
+        "reason": "Research tooling (jupyter, tornado, pandas) used in the literature review; not part of the system modeled in ARCADIA."
+      },
+      {
+        "path": "03_space_simulator/backend/requirements.txt",
+        "resolved_packages": 27,
+        "reason": "Dependencies of the experimental apparatus (FastAPI instrumentation API), not of the modeled system. The physical architecture declares the software stack of each physical component, and that stack forms the corpus."
+      },
+      {
+        "set": "representative_cots",
+        "components": [
+          "aiohttp",
+          "certifi",
+          "cryptography",
+          "curl",
+          "django",
+          "ecdsa",
+          "flask",
+          "gitpython",
+          "glibc",
+          "gunicorn",
+          "jinja2",
+          "netty",
+          "openssl",
+          "pillow",
+          "python",
+          "requests",
+          "scikit-learn",
+          "setuptools",
+          "tornado",
+          "urllib3",
+          "werkzeug",
+          "xz-utils"
+        ],
+        "reason": "Representative COTS stack removed from the corpus on 2026-07-19: none of these products is in the software stack the physical architecture declares, and allocating CVEs to components absent from the model would contradict the traceability the STD demonstrates. The list remains in REMOVED_COTS in pipeline/build_std_corpus.py."
+      }
+    ],
+    "query_errors": [],
+    "not_enumerated": [
+      {
+        "component": "debian_linux",
+        "version": "12",
+        "pa_ref": "SW_OS_003 (Raspberry Pi OS / Debian 12 Bookworm, space segment)",
+        "reason": "An operating-system CPE matches thousands of CVEs, and any cut would be arbitrary. The operating system stays declared in the closure; its vulnerabilities are tracked by the distribution security trackers, outside this demonstration corpus."
+      },
+      {
+        "component": "ubuntu_linux",
+        "version": "22.04",
+        "pa_ref": "SW_OS_002 (Ubuntu 22.04 LTS, ground/channel segments)",
+        "reason": "An operating-system CPE matches thousands of CVEs, and any cut would be arbitrary. The operating system stays declared in the closure; its vulnerabilities are tracked by the distribution security trackers, outside this demonstration corpus."
+      }
+    ],
+    "epistemic_note": "Demonstration corpus for the application of the STD method, not a measurement: no aggregate count in this block is a research result. The metadata block serves the integrity check of the pipeline.",
+    "arcadia_allocation_derivation": {
+      "pa_la": "component_to_pa_map.json / model-declared software (unchanged)",
+      "sa_oa": "model traversal PC->LC->LF->SF->OA->OC (std_cve_impact_analyzer.trace_component)",
+      "sa_identifier": "System_ID property of each System Function reached",
+      "oa_identifier": "Capability_ID property of each Operational Capability reached",
+      "model_file": "Modelo_capella.capella",
+      "model_sha256": "96c600c83cd22324509e1002e20b07bca3ab493a0cc869748cafe02f84964f81",
+      "derived_on": "2026-10-08",
+      "replaced": "rule-based sa=SF_12 / oa=OC_002 on every entry (SF_12 absent from the model)",
+      "tool": "pipeline/reallocate_sa_oa_from_model.py (not included in this repository)"
+    },
+    "corrections": [
+      {
+        "date": "2026-10-23",
+        "decided_by": "author",
+        "cve_id": "CVE-2023-52323",
+        "entries": [
+          "pycryptodome@3.19.0 (PC_004)",
+          "pycryptodome@3.18.0 (PC_010)"
+        ],
+        "change": "cvss_v31_score 5.3 -> 5.9; vector PR:L (GitHub advisory via OSV) -> PR:N (NVD primary)",
+        "counts": "recomputed, unchanged (MEDIUM band either way)"
+      }
+    ]
+  },
+  "cve_entries": [
+    {
+      "cve_id": "CVE-2020-29396",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 8.8,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-267"
+      ],
+      "summary": "A sandboxing issue in Odoo Community 11.0 through 13.0 and Odoo Enterprise 11.0 through 13.0, when running with Python 3.6 or later, allows remote authenticated users to execute arbitrary code, leading to privilege escalation.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2026-21721",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 8.1,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-639",
+        "CWE-863"
+      ],
+      "summary": "The dashboard permissions API does not verify the target dashboard scope and only checks the dashboards.permissions:* action. As a result, a user who has permission management rights on one dashboard can read and modify permissions on other dashboards. This is an organization‑internal privilege escalation.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2024-9287",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 7.8,
+      "cvss_v31_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-428",
+        "CWE-77"
+      ],
+      "summary": "A vulnerability has been found in the CPython `venv` module and CLI where path names provided when creating a virtual environment were not quoted properly, allowing the creator to inject commands into virtual environment \"activation\" scripts (ie \"source venv/bin/activate\"). This means that attacker-controlled virtual environments are able to run commands when the virtual environment is activated. ",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2025-4123",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 7.6,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:L",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-601",
+        "CWE-79"
+      ],
+      "summary": "A cross-site scripting (XSS) vulnerability exists in Grafana caused by combining a client path traversal and open redirect. This allows attackers to redirect users to a website that hosts a frontend plugin that will execute arbitrary JavaScript. This vulnerability does not require editor permissions and if anonymous access is enabled, the XSS will work. If the Grafana Image Renderer plugin is inst",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2024-6232",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 7.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-1333"
+      ],
+      "summary": "There is a MEDIUM severity vulnerability affecting CPython.\n\n\n\n\n\nRegular expressions that allowed excessive backtracking during tarfile.TarFile header parsing are vulnerable to ReDoS via specifically-crafted tar archives.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2024-7592",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 7.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-1333",
+        "CWE-400"
+      ],
+      "summary": "There is a LOW severity vulnerability affecting CPython, specifically the\n'http.cookies' standard library module.\n\n\nWhen parsing cookies that contained backslashes for quoted characters in\nthe cookie value, the parser would use an algorithm with quadratic\ncomplexity, resulting in excess CPU resources being used while parsing the\nvalue.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2025-13836",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 7.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-400"
+      ],
+      "summary": "When reading an HTTP response from a server, if no read amount is specified, the default behavior will be to use Content-Length. This allows a malicious server to cause the client to read large amounts of data into memory, potentially causing OOM or other DoS.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2026-15308",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 7.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-400"
+      ],
+      "summary": "The incremental HTML parser (html.parser.HTMLParser) allows for CPU\ndenial-of-service through repeated unterminated markup declarations when\nprocessing uncontrolled data.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2026-27880",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 7.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-125",
+        "CWE-770",
+        "CWE-787"
+      ],
+      "summary": "The OpenFeature feature toggle evaluation endpoint reads unbounded values into memory, which can cause out-of-memory crashes.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2026-3087",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 7.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-22"
+      ],
+      "summary": "If `shutil.unpack_archive()` is given a ZIP archive with an absolute Windows path containing a drive (`C:\\\\...`) then the archive will be extracted outside the target directory which is different than other operating systems. Only Windows is affected by this vulnerability.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2026-3644",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 7.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-116",
+        "CWE-20"
+      ],
+      "summary": "The fix for CVE-2026-0672, which rejected control characters in http.cookies.Morsel, was incomplete. The Morsel.update(), |= operator, and unpickling paths were not patched, allowing control characters to bypass input validation. Additionally, BaseCookie.js_output() lacked the output validation applied to BaseCookie.output().",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2026-7210",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 7.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-331"
+      ],
+      "summary": "`xml.parsers.expat` and `xml.etree.ElementTree` use insufficient entropy for Expat hash-flooding protection, which allows a crafted XML document to trigger hash flooding.\\r\\n\\r\\nFully mitigating this vulnerability requires both updating libexpat to 2.8.0 or later and applying this patch.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2026-33376",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 7.4,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-1188"
+      ],
+      "summary": "When using an IPv6 allow-list for the Auth Proxy feature, it defaults to /32 addresses. Addresses specifying a mask explicitly are not affected; to mitigate easily, add the desired mask (usually /128) to the addresses. Only auth proxy is affected; Okta, SAML, LDAP, etc are unaffected here.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2026-33377",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 7.1,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:N",
+      "severity": "HIGH",
+      "cwe": [
+        "CWE-284",
+        "CWE-287"
+      ],
+      "summary": "An Editor can overwrite a dashboard not owned by them to acquire admin on that specific dashboard. The user must have write access to the dashboard to escalate privilege.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2025-12141",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 6.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-200"
+      ],
+      "summary": "In Grafana's alerting system, users with edit permissions for a contact point, specifically the permissions “alert.notifications:write” or “alert.notifications.receivers:test” that are granted as part of the fixed role \"Contact Point Writer\", which is part of the basic role Editor - can edit contact points created by other users, modify the endpoint URL to a controlled server. By invoking the test",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2026-28376",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 6.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-770"
+      ],
+      "summary": "The Grafana Live push endpoint can be exploited to cause unbounded memory allocation by sending a large or streaming request body, potentially leading to out-of-memory conditions. An authenticated user with access to the Grafana Live API can trigger this issue.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2026-28379",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 6.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-362"
+      ],
+      "summary": "A race condition in Grafana Live allows authenticated users with Viewer role to trigger a server crash by sending concurrent requests that cause a fatal map access error. This results in complete service unavailability requiring restart of the Grafana server.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2026-28380",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 6.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-862"
+      ],
+      "summary": "Any Editor could delete any snapshot, even if they have no access to read or write them.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2026-28383",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 6.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-770"
+      ],
+      "summary": "A request to the Grafana plugin resources endpoint can cause unbounded memory allocation by reading the entire request body into memory. An authenticated user can exploit this to trigger an out-of-memory condition, potentially causing a denial of service.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2026-33378",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 6.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-400"
+      ],
+      "summary": "Using the $__timeGroup macro, one can achieve an OOM by overloading the server. This requires a SQL datasource. If the server is set up to auto-restart, the impact is minimal or non-existent, as the attack can take upwards of half an hour to crash the server.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2021-32052",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 6.1,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-79"
+      ],
+      "summary": "In Django 2.2 before 2.2.22, 3.1 before 3.1.10, and 3.2 before 3.2.2 (with Python 3.9.5+), URLValidator does not prohibit newlines and tabs (unless the URLField form field is used). If an application uses values with newlines in an HTTP response, header injection can occur. Django itself is unaffected because HttpResponse prohibits newlines in HTTP headers.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2026-6019",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 6.1,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-116",
+        "CWE-150"
+      ],
+      "summary": "http.cookies.Morsel.js_output() returns an inline <script> snippet and only escapes \" for JavaScript string context. It does not neutralize the HTML parser-sensitive sequence </script> inside the generated script element. Mitigation base64-encodes the cookie value to disallow escaping using cookie value.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2024-1442",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 6.0,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:L/A:L",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-269"
+      ],
+      "summary": "A user with the permissions to create a data source can use Grafana API to create a data source with UID set to *.\nDoing this will grant the user access to read, query, edit and delete all data sources within the organization.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2025-13837",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 5.5,
+      "cvss_v31_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-400"
+      ],
+      "summary": "When loading a plist file, the plistlib module reads data in size specified by the file itself, meaning a malicious file can cause OOM and DoS issues",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2023-6152",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 5.4,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-863"
+      ],
+      "summary": "A user changing their email after signing up and verifying it can change it without verification in profile settings.\n\nThe configuration option \"verify_email_enabled\" will only validate email only on sign up.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2023-27043",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 5.3,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-1286",
+        "CWE-20"
+      ],
+      "summary": "The email module of Python through 3.11.3 incorrectly parses e-mail addresses that contain a special character. The wrong portion of an RFC2822 header is identified as the value of the addr-spec. In some applications, an attacker can bypass a protection mechanism in which application access is granted only after verifying receipt of e-mail to a specific domain (e.g., only @company.example.com addr",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2023-52323",
+      "component": "pycryptodome",
+      "version": "3.19.0",
+      "purl": "pkg:pypi/pycryptodome@3.19.0",
+      "cvss_v31_score": 5.9,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-203"
+      ],
+      "summary": "PyCryptodome and pycryptodomex side-channel leakage for OAEP decryption",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "OSV.dev",
+        "query_timestamp": "2026-07-19T15:54:28.023622+00:00",
+        "matched_cpe": null,
+        "matched_purl": "pkg:pypi/pycryptodome@3.19.0",
+        "raw_response": "data\\raw\\osv_pycryptodome_at_PC_004.json",
+        "score_derivation": "reported",
+        "divergence": {
+          "field": "cvss_v31",
+          "osv": {
+            "osv_id": "GHSA-j225-cvw7-qrx7",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.3,
+            "score_derivation": "computed_from_vector",
+            "raw_response": "data\\raw\\osv_pycryptodome_at_PC_004.json"
+          },
+          "nvd": {
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.9,
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "added": "2024-01-11T17:06:00.273",
+            "record_last_modified": "2026-06-17T06:42:28.153",
+            "raw_response": "data\\raw\\nvd_CVE-2023-52323_2026-10-22.json",
+            "history_raw_response": "data\\raw\\nvd_CVE-2023-52323_history_2026-10-22.json"
+          },
+          "resolution": "NVD value adopted by the author's decision of 2026-10-23. The NVD record was last modified on 2026-06-17, before the snapshot date, so this is the NVD value on 2026-07-19; the severity band (MEDIUM) is unchanged."
+        },
+        "osv_id": "GHSA-j225-cvw7-qrx7"
+      },
+      "arcadia_allocation": {
+        "pa": "PC_004",
+        "la": "LC_INTEG_VAL_001",
+        "sa": [
+          "SF_VAL_001"
+        ],
+        "oa": [
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2023-52323",
+      "component": "pycryptodome",
+      "version": "3.18.0",
+      "purl": "pkg:pypi/pycryptodome@3.18.0",
+      "cvss_v31_score": 5.9,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-203"
+      ],
+      "summary": "PyCryptodome and pycryptodomex side-channel leakage for OAEP decryption",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "OSV.dev",
+        "query_timestamp": "2026-07-19T15:54:28.459063+00:00",
+        "matched_cpe": null,
+        "matched_purl": "pkg:pypi/pycryptodome@3.18.0",
+        "raw_response": "data\\raw\\osv_pycryptodome_at_PC_010.json",
+        "score_derivation": "reported",
+        "divergence": {
+          "field": "cvss_v31",
+          "osv": {
+            "osv_id": "GHSA-j225-cvw7-qrx7",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.3,
+            "score_derivation": "computed_from_vector",
+            "raw_response": "data\\raw\\osv_pycryptodome_at_PC_010.json"
+          },
+          "nvd": {
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.9,
+            "source": "nvd@nist.gov",
+            "type": "Primary",
+            "added": "2024-01-11T17:06:00.273",
+            "record_last_modified": "2026-06-17T06:42:28.153",
+            "raw_response": "data\\raw\\nvd_CVE-2023-52323_2026-10-22.json",
+            "history_raw_response": "data\\raw\\nvd_CVE-2023-52323_history_2026-10-22.json"
+          },
+          "resolution": "NVD value adopted by the author's decision of 2026-10-23. The NVD record was last modified on 2026-06-17, before the snapshot date, so this is the NVD value on 2026-07-19; the severity band (MEDIUM) is unchanged."
+        },
+        "osv_id": "GHSA-j225-cvw7-qrx7"
+      },
+      "arcadia_allocation": {
+        "pa": "PC_010",
+        "la": "LC_INTEG_CHK_001",
+        "sa": [
+          "SF_DET_001"
+        ],
+        "oa": [
+          "OC_003"
+        ]
+      },
+      "physical_node": "PN_SPACE"
+    },
+    {
+      "cve_id": "CVE-2025-12084",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 5.3,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-407"
+      ],
+      "summary": "When building nested elements using xml.dom.minidom methods such as appendChild() that have a dependency on _clear_id_cache() the algorithm is quadratic. Availability can be impacted when building excessively nested documents.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2025-12781",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 5.3,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-704"
+      ],
+      "summary": "When passing data to the b64decode(), standard_b64decode(), and urlsafe_b64decode() functions in the \"base64\" module the characters \"+/\" will always be accepted, regardless of the value of \"altchars\" parameter, typically used to establish an \"alternative base64 alphabet\" such as the URL safe alphabet. This behavior matches what is recommended in earlier base64 RFCs, but newer RFCs now recommend ei",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2026-21722",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 5.3,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-200",
+        "CWE-863"
+      ],
+      "summary": "Public dashboards with annotations enabled did not limit their annotation timerange to the locked timerange of the public dashboard. This means one could read the entire history of annotations visible on the specific dashboard, even those outside the locked timerange.\n\nThis did not leak any annotations that would not otherwise be visible on the public dashboard.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2026-28374",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 4.3,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+      "severity": "MEDIUM",
+      "cwe": [
+        "CWE-284"
+      ],
+      "summary": "Editors could delete any annotation, even those they do not have read access to. The editor user cannot create or read the annotations.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2025-13462",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 3.3,
+      "cvss_v31_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+      "severity": "LOW",
+      "cwe": [
+        "CWE-20",
+        "CWE-434",
+        "CWE-74"
+      ],
+      "summary": "The \"tarfile\" module would still apply normalization of AREGTYPE (\\x00) blocks to DIRTYPE, even while processing a multi-block member such as GNUTYPE_LONGNAME or GNUTYPE_LONGLINK. This could result in a crafted tar archive being misinterpreted by the tarfile module compared to other implementations.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2026-21727",
+      "component": "grafana",
+      "version": "10.2",
+      "purl": null,
+      "cvss_v31_score": 3.3,
+      "cvss_v31_vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:L/I:L/A:N",
+      "severity": "LOW",
+      "cwe": [
+        "CWE-732"
+      ],
+      "summary": "---\ntitle: Cross-Tenant Legacy Correlation Disclosure and Deletion\ndraft: false\nhero:\n  image: /static/img/heros/hero-legal2.svg\n  content: \"# Cross-Tenant Legacy Correlation Disclosure and Deletion\"\ndate: 2026-01-29\nproduct: Grafana\nseverity: Low\ncve: CVE-2026-21727\ncvss_score: \"3.3\"\ncvss_vector: \"CVSS:3.3/AV:N/AC:H/PR:H/UI:N/S:U/C:L/I:L/A:N\"\nfixed_versions:\n  - \">=11.6.11 >=12.0.9 >=12.1.6 >=12.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:12.697733+00:00",
+        "matched_cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_grafana_at_PC_012.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_012",
+        "la": "LC_PERF_001",
+        "sa": [
+          "SF_CFG_001",
+          "SF_DET_002"
+        ],
+        "oa": [
+          "OC_006"
+        ]
+      },
+      "physical_node": "PN_MONITORING"
+    },
+    {
+      "cve_id": "CVE-2026-4519",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": 3.3,
+      "cvss_v31_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "severity": "LOW",
+      "cwe": [
+        "CWE-20",
+        "CWE-88"
+      ],
+      "summary": "The webbrowser.open() API would accept leading dashes in the URL which \ncould be handled as command line options for certain web browsers. New \nbehavior rejects leading dashes. Users are recommended to sanitize URLs \nprior to passing to webbrowser.open().",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": "reported",
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2009-2940",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": null,
+      "cvss_v31_vector": null,
+      "severity": null,
+      "cwe": [],
+      "summary": "The pygresql module 3.8.1 and 4.0 for Python does not properly support the PQescapeStringConn function, which might allow remote attackers to leverage escaping issues involving multibyte character encodings.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": null,
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    },
+    {
+      "cve_id": "CVE-2009-3720",
+      "component": "python",
+      "version": "3.11",
+      "purl": null,
+      "cvss_v31_score": null,
+      "cvss_v31_vector": null,
+      "severity": null,
+      "cwe": [],
+      "summary": "The updatePosition function in lib/xmltok_impl.c in libexpat in Expat 2.0.1, as used in Python, PyXML, w3c-libwww, and other software, allows context-dependent attackers to cause a denial of service (application crash) via an XML document with crafted UTF-8 sequences that trigger a buffer over-read, a different vulnerability than CVE-2009-2625.",
+      "scope_tier": "stack_derived",
+      "provenance": {
+        "source": "NVD API v2.0",
+        "query_timestamp": "2026-07-19T15:54:28.867704+00:00",
+        "matched_cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+        "matched_purl": null,
+        "raw_response": "data\\raw\\nvd_python_at_PC_001.json",
+        "score_derivation": null,
+        "divergence": null
+      },
+      "arcadia_allocation": {
+        "pa": "PC_001",
+        "la": "LC_ENC_001",
+        "sa": [
+          "SF_ENC_001",
+          "SF_FEC_001",
+          "SF_TIM_001"
+        ],
+        "oa": [
+          "OC_001",
+          "OC_002"
+        ]
+      },
+      "physical_node": "PN_GROUND"
+    }
+  ]
+}

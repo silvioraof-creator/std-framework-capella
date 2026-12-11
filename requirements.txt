@@ -1,0 +1,2 @@
+capellambse==0.7.12
+requests

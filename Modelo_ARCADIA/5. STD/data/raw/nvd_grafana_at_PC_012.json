@@ -1,0 +1,4201 @@
+{
+ "resultsPerPage": 16,
+ "startIndex": 0,
+ "totalResults": 16,
+ "format": "NVD_CVE",
+ "version": "2.0",
+ "timestamp": "2026-07-19T15:54:15.438",
+ "vulnerabilities": [
+  {
+   "cve": {
+    "id": "CVE-2023-6152",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2024-02-13T22:15:45.430",
+    "lastModified": "2026-06-17T06:50:09.507",
+    "vulnStatus": "Modified",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "A user changing their email after signing up and verifying it can change it without verification in profile settings.\n\nThe configuration option \"verify_email_enabled\" will only validate email only on sign up.\n\n"
+     },
+     {
+      "lang": "es",
+      "value": "Un usuario que cambia su correo electrónico después de registrarse y verificarlo puede cambiarlo sin verificación en la configuración del perfil. La opción de configuración \"verify_email_enabled\" solo validará el correo electrónico al registrarse."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana",
+        "versions": [
+         {
+          "version": "2.5.0",
+          "lessThan": "9.5.16",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "10.0.0",
+          "lessThan": "10.0.11",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "10.1.0",
+          "lessThan": "10.1.7",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "10.2.0",
+          "lessThan": "10.2.4",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "10.3.0",
+          "lessThan": "10.3.3",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       },
+       {
+        "vendor": "Grafana",
+        "product": "Grafana Enterprise",
+        "versions": [
+         {
+          "version": "2.5.0",
+          "lessThan": "9.5.16",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "10.0.0",
+          "lessThan": "10.0.11",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "10.1.0",
+          "lessThan": "10.1.7",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "10.2.0",
+          "lessThan": "10.2.4",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "10.3.0",
+          "lessThan": "10.3.3",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "affectedData": [
+       {
+        "vendor": "grafana",
+        "product": "grafana",
+        "defaultStatus": "unknown",
+        "cpes": [
+         "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*"
+        ],
+        "versions": [
+         {
+          "version": "2.5.0",
+          "lessThan": "9.5.16",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "10.0.0",
+          "lessThan": "10.0.11",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "10.10",
+          "lessThan": "10.1.7",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "10.2.0",
+          "lessThan": "10.2.4",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "10.3.0",
+          "lessThan": "10.3.3",
+          "versionType": "custom",
+          "status": "affected"
+         }
+        ]
+       },
+       {
+        "vendor": "grafana",
+        "product": "grafana_enterprise",
+        "defaultStatus": "unknown",
+        "cpes": [
+         "cpe:2.3:a:grafana:grafana_enterprise:*:*:*:*:*:*:*:*"
+        ],
+        "versions": [
+         {
+          "version": "2.5.0",
+          "lessThan": "9.5.16",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "10.0.0",
+          "lessThan": "10.0.11",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "10.10",
+          "lessThan": "10.1.7",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "10.2.0",
+          "lessThan": "10.2.4",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "10.3.0",
+          "lessThan": "10.3.3",
+          "versionType": "custom",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L",
+        "baseScore": 5.4,
+        "baseSeverity": "MEDIUM",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "NONE",
+        "integrityImpact": "LOW",
+        "availabilityImpact": "LOW"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 2.5
+      },
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L",
+        "baseScore": 5.4,
+        "baseSeverity": "MEDIUM",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "NONE",
+        "integrityImpact": "LOW",
+        "availabilityImpact": "LOW"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 2.5
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2024-08-22T15:42:45.786092Z",
+        "id": "CVE-2023-6152",
+        "options": [
+         {
+          "exploitation": "poc"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "partial"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "security@grafana.com",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-863"
+       }
+      ]
+     },
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-863"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionEndIncluding": "2.5.0",
+          "matchCriteriaId": "F1B0912A-B5CC-42BE-93D4-0A501A0245FA"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:10.0.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "CB81DBAE-551A-41FD-BFB5-325C9E0BCA10"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:10.1.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "1A61A884-885C-4961-8263-682CC9EDBCE8"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "EE8E4C18-557B-4CD0-9EE5-DC4B8D5F20BC"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:10.3.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "9F6206EA-DB68-4409-A694-74F47D6879D4"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://github.com/grafana/bugbounty/security/advisories/GHSA-3hv4-r2fm-h27f",
+      "source": "security@grafana.com",
+      "tags": [
+       "Exploit",
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2023-6152/",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "https://github.com/grafana/bugbounty/security/advisories/GHSA-3hv4-r2fm-h27f",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Exploit",
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2023-6152/",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "https://security.netapp.com/advisory/ntap-20250214-0008/",
+      "source": "af854a3a-2127-422b-91ae-364da2661108"
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2024-1442",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2024-03-07T18:15:46.590",
+    "lastModified": "2026-06-17T07:04:15.300",
+    "vulnStatus": "Analyzed",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": " A user with the permissions to create a data source can use Grafana API to create a data source with UID set to *.\nDoing this will grant the user access to read, query, edit and delete all data sources within the organization.\n"
+     },
+     {
+      "lang": "es",
+      "value": "Un usuario con permisos para crear una fuente de datos puede usar Grafana API para crear una fuente de datos con UID configurado en *. Hacer esto le otorgará al usuario acceso para leer, consultar, editar y eliminar todas las fuentes de datos dentro de la organización."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "8.5.0",
+          "lessThan": "9.5.7",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "10.0.0",
+          "lessThan": "10.0.12",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "10.1.0",
+          "lessThan": "10.1.8",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "10.2.0",
+          "lessThan": "10.2.5",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "10.3.0",
+          "lessThan": "10.3.4",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:L/A:L",
+        "baseScore": 6.0,
+        "baseSeverity": "MEDIUM",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "HIGH",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "HIGH",
+        "integrityImpact": "LOW",
+        "availabilityImpact": "LOW"
+       },
+       "exploitabilityScore": 1.2,
+       "impactScore": 4.7
+      },
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "baseScore": 8.8,
+        "baseSeverity": "HIGH",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "HIGH",
+        "integrityImpact": "HIGH",
+        "availabilityImpact": "HIGH"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 5.9
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2024-07-26T14:35:40.672183Z",
+        "id": "CVE-2024-1442",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "partial"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "security@grafana.com",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-269"
+       }
+      ]
+     },
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "NVD-CWE-noinfo"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.5.0",
+          "versionEndExcluding": "9.5.7",
+          "matchCriteriaId": "256F06F9-C861-48F9-8317-A0F0133C0FBE"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "10.0.0",
+          "versionEndExcluding": "10.0.12",
+          "matchCriteriaId": "768ED1D5-DD09-4D2B-AD74-F5D1A03DF8D7"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "10.1.0",
+          "versionEndExcluding": "10.1.8",
+          "matchCriteriaId": "642B089C-E5B7-4AD4-B477-2579A8A1AB23"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "10.2.0",
+          "versionEndExcluding": "10.2.5",
+          "matchCriteriaId": "FF474EF5-B4C2-4CEF-86AD-55A116C9E15F"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "10.3.0",
+          "versionEndExcluding": "10.3.4",
+          "matchCriteriaId": "E4854C70-56B3-49ED-BF70-28673BD4E2D7"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2024-1442/",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2024-1442/",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "https://security.netapp.com/advisory/ntap-20241122-0007/",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Third Party Advisory"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2025-4123",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2025-05-22T08:15:52.720",
+    "lastModified": "2026-06-17T09:32:33.100",
+    "vulnStatus": "Modified",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "A cross-site scripting (XSS) vulnerability exists in Grafana caused by combining a client path traversal and open redirect. This allows attackers to redirect users to a website that hosts a frontend plugin that will execute arbitrary JavaScript. This vulnerability does not require editor permissions and if anonymous access is enabled, the XSS will work. If the Grafana Image Renderer plugin is installed, it is possible to exploit the open redirect to achieve a full read SSRF.\n\nThe default Content-Security-Policy (CSP) in Grafana will block the XSS though the `connect-src` directive."
+     },
+     {
+      "lang": "es",
+      "value": "Existe una vulnerabilidad de cross-site scripting (XSS) en Grafana causada por la combinación de un recorrido de ruta de cliente y una redirección abierta. Esto permite a los atacantes redirigir a los usuarios a un sitio web que aloja un complemento frontend que ejecuta JavaScript arbitrario. Esta vulnerabilidad no requiere permisos de editor y, si se habilita el acceso anónimo, el XSS funcionará. Si el complemento Grafana Image Renderer está instalado, es posible explotar la redirección abierta para obtener una lectura completa de SSRF. La política de seguridad de contenido (CSP) predeterminada en Grafana bloqueará el XSS mediante la directiva `connect-src`."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "10.4.18+security-01",
+          "lessThan": "10.4.19",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "11.2.9+security-01",
+          "lessThan": "11.2.10",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "11.3.6+security-01",
+          "lessThan": "11.3.7",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "11.4.4+security-01",
+          "lessThan": "11.4.5",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "11.5.4+security-01",
+          "lessThan": "11.5.5",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "11.6.1+security-01",
+          "lessThan": "11.6.2",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.0.0+security-01",
+          "lessThan": "12.0.1",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:L",
+        "baseScore": 7.6,
+        "baseSeverity": "HIGH",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "NONE",
+        "userInteraction": "REQUIRED",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "HIGH",
+        "integrityImpact": "LOW",
+        "availabilityImpact": "LOW"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 4.7
+      },
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "baseScore": 6.1,
+        "baseSeverity": "MEDIUM",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "NONE",
+        "userInteraction": "REQUIRED",
+        "scope": "CHANGED",
+        "confidentialityImpact": "LOW",
+        "integrityImpact": "LOW",
+        "availabilityImpact": "NONE"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 2.7
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2025-05-22T13:21:28.047643Z",
+        "id": "CVE-2025-4123",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "partial"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "security@grafana.com",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-79"
+       },
+       {
+        "lang": "en",
+        "value": "CWE-601"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "10.4.18",
+          "matchCriteriaId": "81C4CD70-F712-4A8A-A41D-CD83D1C24465"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "11.2.0",
+          "versionEndExcluding": "11.2.9",
+          "matchCriteriaId": "D157E01C-1DDE-4CFE-9ECA-89AE622DF7A6"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "11.3.0",
+          "versionEndExcluding": "11.3.6",
+          "matchCriteriaId": "77E2A94D-C3E3-4AF6-A3E2-86419E4B7E5A"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "11.4.0",
+          "versionEndExcluding": "11.4.4",
+          "matchCriteriaId": "6F1F344A-005D-4A91-8B11-A140DFC578F0"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "11.5.0",
+          "versionEndExcluding": "11.5.4",
+          "matchCriteriaId": "E3303047-18D8-4928-9C23-019E7E8C92D1"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "11.6.0",
+          "versionEndExcluding": "11.6.1",
+          "matchCriteriaId": "FF96D985-3B47-49CE-87E2-42C29F43C707"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:10.4.18:-:*:*:*:*:*:*",
+          "matchCriteriaId": "63B7ACE0-A9F5-4245-AF4F-6FF4769435ED"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.2.9:-:*:*:*:*:*:*",
+          "matchCriteriaId": "225613E1-2CD9-4013-9AF0-B4EB407F7AE2"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.3.6:-:*:*:*:*:*:*",
+          "matchCriteriaId": "2773869F-F9EC-4F87-9917-E953F63DE961"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.4.4:-:*:*:*:*:*:*",
+          "matchCriteriaId": "323E75F6-2BDF-4216-8A9E-3487E7935264"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.5.4:-:*:*:*:*:*:*",
+          "matchCriteriaId": "79DCA3FD-99BE-4DF4-8793-65E482B3A0C4"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.1:-:*:*:*:*:*:*",
+          "matchCriteriaId": "B0CC0005-E386-43E3-B40F-2AF5DBB86362"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.0.0:-:*:*:*:*:*:*",
+          "matchCriteriaId": "FFEC9EA6-20F0-4F73-AC96-D7B7365A53E8"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/blog/2025/05/23/grafana-security-release-medium-and-high-severity-security-fixes-for-cve-2025-4123-and-cve-2025-3580/",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2025-4123/",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "https://www.exploit-db.com/exploits/52491",
+      "source": "af854a3a-2127-422b-91ae-364da2661108"
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-21721",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2026-01-27T09:15:48.640",
+    "lastModified": "2026-07-16T12:17:03.060",
+    "vulnStatus": "Modified",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "The dashboard permissions API does not verify the target dashboard scope and only checks the dashboards.permissions:* action. As a result, a user who has permission management rights on one dashboard can read and modify permissions on other dashboards. This is an organization‑internal privilege escalation."
+     },
+     {
+      "lang": "es",
+      "value": "La API de permisos del panel no verifica el alcance del panel de destino y solo comprueba la acción dashboards.permissions:*. Como resultado, un usuario que tiene derechos de gestión de permisos en un panel puede leer y modificar permisos en otros paneles. Esto es una escalada de privilegios interna de la organización."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "grafana/grafana",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "12.3.0",
+          "lessThan": "12.3.1",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       },
+       {
+        "vendor": "Grafana",
+        "product": "grafana/grafana",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "12.2.0",
+          "lessThan": "12.2.3",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       },
+       {
+        "vendor": "Grafana",
+        "product": "grafana/grafana",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "12.1.0",
+          "lessThan": "12.1.5",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       },
+       {
+        "vendor": "Grafana",
+        "product": "grafana/grafana",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "12.0.0",
+          "lessThan": "12.0.8",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       },
+       {
+        "vendor": "Grafana",
+        "product": "grafana/grafana",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "10.2.0",
+          "lessThan": "11.6.9",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       },
+       {
+        "vendor": "Grafana",
+        "product": "grafana/grafana-enterprise",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "10.2.0",
+          "lessThan": "11.6.9",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       },
+       {
+        "vendor": "Grafana",
+        "product": "grafana/grafana-enterprise",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "12.0.0",
+          "lessThan": "12.0.8",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       },
+       {
+        "vendor": "Grafana",
+        "product": "grafana/grafana-enterprise",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "12.1.0",
+          "lessThan": "12.1.5",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       },
+       {
+        "vendor": "Grafana",
+        "product": "grafana/grafana-enterprise",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "12.2.0",
+          "lessThan": "12.2.3",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       },
+       {
+        "vendor": "Grafana",
+        "product": "grafana/grafana-enterprise",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "12.3.0",
+          "lessThan": "12.3.1",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c",
+      "affectedData": [
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Enterprise Linux 10",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "grafana",
+        "cpes": [
+         "cpe:/o:redhat:enterprise_linux:10.1"
+        ],
+        "versions": [
+         {
+          "version": "0:10.2.6-22.el10_1",
+          "lessThan": "*",
+          "versionType": "rpm",
+          "status": "unaffected"
+         }
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Enterprise Linux 10.0 Extended Update Support",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "grafana",
+        "cpes": [
+         "cpe:/o:redhat:enterprise_linux_eus:10.0"
+        ],
+        "versions": [
+         {
+          "version": "0:10.2.6-20.el10_0",
+          "lessThan": "*",
+          "versionType": "rpm",
+          "status": "unaffected"
+         }
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Enterprise Linux 9",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "grafana",
+        "cpes": [
+         "cpe:/a:redhat:enterprise_linux:9"
+        ],
+        "versions": [
+         {
+          "version": "0:10.2.6-18.el9_7",
+          "lessThan": "*",
+          "versionType": "rpm",
+          "status": "unaffected"
+         }
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Enterprise Linux 9.6 Extended Update Support",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "grafana",
+        "cpes": [
+         "cpe:/a:redhat:rhel_eus:9.6"
+        ],
+        "versions": [
+         {
+          "version": "0:10.2.6-17.el9_6",
+          "lessThan": "*",
+          "versionType": "rpm",
+          "status": "unaffected"
+         }
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Advanced Cluster Management for Kubernetes 2.11",
+        "defaultStatus": "affected",
+        "collectionURL": "https://catalog.redhat.com/software/containers/",
+        "packageName": "rhacm2/acm-grafana-rhel9",
+        "cpes": [
+         "cpe:/a:redhat:acm:2.11::el9"
+        ],
+        "versions": [
+         {
+          "version": "1783578847",
+          "lessThan": "*",
+          "versionType": "rpm",
+          "status": "unaffected"
+         }
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Advanced Cluster Management for Kubernetes 2.12",
+        "defaultStatus": "affected",
+        "collectionURL": "https://catalog.redhat.com/software/containers/",
+        "packageName": "rhacm2/acm-grafana-rhel9",
+        "cpes": [
+         "cpe:/a:redhat:acm:2.12::el9"
+        ],
+        "versions": [
+         {
+          "version": "1774002166",
+          "lessThan": "*",
+          "versionType": "rpm",
+          "status": "unaffected"
+         }
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Advanced Cluster Management for Kubernetes 2.13",
+        "defaultStatus": "affected",
+        "collectionURL": "https://catalog.redhat.com/software/containers/",
+        "packageName": "rhacm2/acm-grafana-rhel9",
+        "cpes": [
+         "cpe:/a:redhat:acm:2.13::el9"
+        ],
+        "versions": [
+         {
+          "version": "1774950654",
+          "lessThan": "*",
+          "versionType": "rpm",
+          "status": "unaffected"
+         }
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Multicluster Global Hub",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "multicluster-globalhub/multicluster-globalhub-grafana-rhel9",
+        "cpes": [
+         "cpe:/a:redhat:multicluster_globalhub"
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Ceph Storage 5",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "rhceph/grafana-rhel9",
+        "cpes": [
+         "cpe:/a:redhat:ceph_storage:5"
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Ceph Storage 5",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "rhel8/grafana",
+        "cpes": [
+         "cpe:/a:redhat:ceph_storage:5"
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Ceph Storage 5",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "rhel9/grafana",
+        "cpes": [
+         "cpe:/a:redhat:ceph_storage:5"
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Ceph Storage 6",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "rhceph/grafana-rhel9",
+        "cpes": [
+         "cpe:/a:redhat:ceph_storage:6"
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Ceph Storage 6",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "rhel8/grafana",
+        "cpes": [
+         "cpe:/a:redhat:ceph_storage:6"
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Ceph Storage 6",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "rhel9/grafana",
+        "cpes": [
+         "cpe:/a:redhat:ceph_storage:6"
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Ceph Storage 8",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "rhceph/grafana-rhel9",
+        "cpes": [
+         "cpe:/a:redhat:ceph_storage:8"
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Ceph Storage 8",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "rhel8/grafana",
+        "cpes": [
+         "cpe:/a:redhat:ceph_storage:8"
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Ceph Storage 8",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "rhel9/grafana",
+        "cpes": [
+         "cpe:/a:redhat:ceph_storage:8"
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Enterprise Linux 8",
+        "defaultStatus": "unaffected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "grafana",
+        "cpes": [
+         "cpe:/o:redhat:enterprise_linux:8"
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "baseScore": 8.1,
+        "baseSeverity": "HIGH",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "HIGH",
+        "integrityImpact": "HIGH",
+        "availabilityImpact": "NONE"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 5.2
+      },
+      {
+       "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "baseScore": 8.1,
+        "baseSeverity": "HIGH",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "HIGH",
+        "integrityImpact": "HIGH",
+        "availabilityImpact": "NONE"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 5.2
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2026-01-28T04:55:19.556498Z",
+        "id": "CVE-2026-21721",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "total"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-863"
+       }
+      ]
+     },
+     {
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-639"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "10.2.0",
+          "versionEndExcluding": "11.6.9",
+          "matchCriteriaId": "6F6E2185-5D9B-4519-BFE1-363489FDE5C5"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.0.0",
+          "versionEndExcluding": "12.0.8",
+          "matchCriteriaId": "0800CF3F-6B22-4AC9-B7A5-88F00162D7CF"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.1.0",
+          "versionEndExcluding": "12.1.5",
+          "matchCriteriaId": "B74E6E97-D985-4F8E-BFE9-DD40D99995D8"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.2.0",
+          "versionEndExcluding": "12.2.3",
+          "matchCriteriaId": "FCC333B0-9BDE-4A2D-9648-C8017242DDC7"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.9:-:*:*:*:*:*:*",
+          "matchCriteriaId": "75C49C18-902A-447E-97F3-2679BD19B517"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.0.8:-:*:*:*:*:*:*",
+          "matchCriteriaId": "63A1D7CB-4839-4706-AB16-0D1609B62C1E"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.1.5:-:*:*:*:*:*:*",
+          "matchCriteriaId": "FCEFE43C-35EA-4163-A184-6FE2FF14B2BA"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.3:-:*:*:*:*:*:*",
+          "matchCriteriaId": "D5613D06-3180-477D-9272-CAF86A6D764D"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "D0226F9E-7B57-4F41-BC7D-234F17628970"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.1:-:*:*:*:*:*:*",
+          "matchCriteriaId": "B7B29640-D0AE-4B99-95F8-B1D84E3A17AA"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-21721",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "https://access.redhat.com/errata/RHSA-2026:2914",
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+     },
+     {
+      "url": "https://access.redhat.com/errata/RHSA-2026:2920",
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+     },
+     {
+      "url": "https://access.redhat.com/errata/RHSA-2026:3078",
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+     },
+     {
+      "url": "https://access.redhat.com/errata/RHSA-2026:3529",
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+     },
+     {
+      "url": "https://access.redhat.com/errata/RHSA-2026:40138",
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+     },
+     {
+      "url": "https://access.redhat.com/errata/RHSA-2026:5633",
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+     },
+     {
+      "url": "https://access.redhat.com/errata/RHSA-2026:8229",
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+     },
+     {
+      "url": "https://access.redhat.com/security/cve/CVE-2026-21721",
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+     },
+     {
+      "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2433242",
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+     },
+     {
+      "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-21721.json",
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-21722",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2026-02-12T09:16:08.763",
+    "lastModified": "2026-06-17T10:18:58.460",
+    "vulnStatus": "Modified",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Public dashboards with annotations enabled did not limit their annotation timerange to the locked timerange of the public dashboard. This means one could read the entire history of annotations visible on the specific dashboard, even those outside the locked timerange.\n\nThis did not leak any annotations that would not otherwise be visible on the public dashboard."
+     },
+     {
+      "lang": "es",
+      "value": "Los paneles públicos con anotaciones habilitadas no limitaban su rango de tiempo de anotaciones al rango de tiempo bloqueado del panel público. Esto significaba que se podía leer todo el historial de anotaciones visibles en el panel específico, incluso aquellas fuera del rango de tiempo bloqueado.\n\nEsto no filtraba ninguna anotación que de otro modo no sería visible en el panel público."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "grafana/grafana",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "9.3.0",
+          "lessThan": "11.6.10+security-01",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.0.0",
+          "lessThan": "12.1.6+security-01",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.2.0",
+          "lessThan": "12.2.4+security-01",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.0",
+          "lessThan": "12.3.2+security-01",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       },
+       {
+        "vendor": "Grafana",
+        "product": "grafana/grafana-enterprise",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "9.3.0",
+          "lessThan": "11.6.10+security-01",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.0.0",
+          "lessThan": "12.1.6+security-01",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.2.0",
+          "lessThan": "12.2.4+security-01",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.0",
+          "lessThan": "12.3.2+security-01",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "baseScore": 5.3,
+        "baseSeverity": "MEDIUM",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "NONE",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "LOW",
+        "integrityImpact": "NONE",
+        "availabilityImpact": "NONE"
+       },
+       "exploitabilityScore": 3.9,
+       "impactScore": 1.4
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2026-02-12T14:24:06.337064Z",
+        "id": "CVE-2026-21722",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "yes"
+         },
+         {
+          "technicalImpact": "partial"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-200"
+       }
+      ]
+     },
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-863"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "9.3.0",
+          "versionEndExcluding": "11.6.10",
+          "matchCriteriaId": "FC76AD1C-B27B-406D-A117-4A77843DB73E"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.0.0",
+          "versionEndExcluding": "12.1.6",
+          "matchCriteriaId": "D5BEDACC-A177-4E74-B3A7-262519FEE855"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.2.0",
+          "versionEndIncluding": "12.2.4",
+          "matchCriteriaId": "1A9AE662-36F4-4B97-8B4C-78E93587D100"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.3.0",
+          "versionEndIncluding": "12.3.2",
+          "matchCriteriaId": "97D48B2B-3863-409D-BC93-778972C04854"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.10:-:*:*:*:*:*:*",
+          "matchCriteriaId": "B6CAA7A9-874F-4C6A-B955-4DFBA2834355"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.1.6:-:*:*:*:*:*:*",
+          "matchCriteriaId": "47FF05E9-65D7-43E8-93B0-111BA4708041"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.4:-:*:*:*:*:*:*",
+          "matchCriteriaId": "4CF2D10C-CEE9-4D8C-9D46-F38DE3540FB5"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.2:-:*:*:*:*:*:*",
+          "matchCriteriaId": "63FB712A-04AC-42FD-AC3C-1384932B662E"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-21722",
+      "source": "security@grafana.com",
+      "tags": [
+       "Broken Link"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-27880",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2026-03-27T15:16:51.323",
+    "lastModified": "2026-07-15T02:19:11.950",
+    "vulnStatus": "Modified",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "The OpenFeature feature toggle evaluation endpoint reads unbounded values into memory, which can cause out-of-memory crashes."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "v12.1.0",
+          "lessThan": "v12.1.10",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "v12.2.0",
+          "lessThan": "v12.2.8",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "v12.3.0",
+          "lessThan": "v12.3.6",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "v12.4.0",
+          "lessThan": "v12.4.2",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c",
+      "affectedData": [
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Enterprise Linux 10",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "grafana",
+        "cpes": [
+         "cpe:/o:redhat:enterprise_linux:10"
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Enterprise Linux 8",
+        "defaultStatus": "unaffected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "grafana",
+        "cpes": [
+         "cpe:/o:redhat:enterprise_linux:8"
+        ]
+       },
+       {
+        "vendor": "Red Hat",
+        "product": "Red Hat Enterprise Linux 9",
+        "defaultStatus": "affected",
+        "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+        "packageName": "grafana",
+        "cpes": [
+         "cpe:/o:redhat:enterprise_linux:9"
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "NONE",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "NONE",
+        "integrityImpact": "NONE",
+        "availabilityImpact": "HIGH"
+       },
+       "exploitabilityScore": 3.9,
+       "impactScore": 3.6
+      },
+      {
+       "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "baseScore": 7.5,
+        "baseSeverity": "HIGH",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "NONE",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "NONE",
+        "integrityImpact": "NONE",
+        "availabilityImpact": "HIGH"
+       },
+       "exploitabilityScore": 3.9,
+       "impactScore": 3.6
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2026-03-27T14:43:21.670196Z",
+        "id": "CVE-2026-27880",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "yes"
+         },
+         {
+          "technicalImpact": "partial"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-787"
+       }
+      ]
+     },
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-125"
+       }
+      ]
+     },
+     {
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-770"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "12.1.0",
+          "matchCriteriaId": "004E77E1-58B9-4F05-B788-5C52FBB8A25E"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.1.10",
+          "versionEndExcluding": "12.2.0",
+          "matchCriteriaId": "AE3F977F-FF94-4A15-918C-54241EC49560"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.2.8",
+          "versionEndExcluding": "12.3.0",
+          "matchCriteriaId": "CB499815-0B44-4BF9-AB14-F7272EF0173F"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.3.6",
+          "versionEndExcluding": "12.4.0",
+          "matchCriteriaId": "7F2B145A-24E0-4C0F-BF82-FFD2B1301B51"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-27880",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "https://access.redhat.com/security/cve/CVE-2026-27880",
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+     },
+     {
+      "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2452295",
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+     },
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-27880",
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-27880.json",
+      "source": "0b0ca135-0b70-47e7-9f44-1890c2a1c46c"
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2025-12141",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2026-04-15T16:16:33.040",
+    "lastModified": "2026-06-17T08:31:47.383",
+    "vulnStatus": "Analyzed",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "In Grafana's alerting system, users with edit permissions for a contact point, specifically the permissions “alert.notifications:write” or “alert.notifications.receivers:test” that are granted as part of the fixed role \"Contact Point Writer\", which is part of the basic role Editor - can edit contact points created by other users, modify the endpoint URL to a controlled server. By invoking the test functionality, attackers can capture and extract redacted secure settings, such as authentication credentials for third-party services (e.g., Slack tokens). This leads to unauthorized access and potential compromise of external integrations."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana Alerting",
+        "defaultStatus": "unaffected",
+        "repo": "https://github.com/grafana/grafana",
+        "versions": [
+         {
+          "version": "8.0.0",
+          "lessThanOrEqual": "12.3.0",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV40": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "4.0",
+        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:N/AU:Y/R:X/V:X/RE:X/U:X",
+        "baseScore": 1.3,
+        "baseSeverity": "LOW",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "attackRequirements": "NONE",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "vulnConfidentialityImpact": "LOW",
+        "vulnIntegrityImpact": "NONE",
+        "vulnAvailabilityImpact": "NONE",
+        "subConfidentialityImpact": "LOW",
+        "subIntegrityImpact": "NONE",
+        "subAvailabilityImpact": "NONE",
+        "exploitMaturity": "UNREPORTED",
+        "confidentialityRequirement": "NOT_DEFINED",
+        "integrityRequirement": "NOT_DEFINED",
+        "availabilityRequirement": "NOT_DEFINED",
+        "modifiedAttackVector": "NOT_DEFINED",
+        "modifiedAttackComplexity": "NOT_DEFINED",
+        "modifiedAttackRequirements": "NOT_DEFINED",
+        "modifiedPrivilegesRequired": "NOT_DEFINED",
+        "modifiedUserInteraction": "NOT_DEFINED",
+        "modifiedVulnConfidentialityImpact": "NOT_DEFINED",
+        "modifiedVulnIntegrityImpact": "NOT_DEFINED",
+        "modifiedVulnAvailabilityImpact": "NOT_DEFINED",
+        "modifiedSubConfidentialityImpact": "NOT_DEFINED",
+        "modifiedSubIntegrityImpact": "NOT_DEFINED",
+        "modifiedSubAvailabilityImpact": "NOT_DEFINED",
+        "Safety": "NEGLIGIBLE",
+        "Automatable": "YES",
+        "Recovery": "NOT_DEFINED",
+        "valueDensity": "NOT_DEFINED",
+        "vulnerabilityResponseEffort": "NOT_DEFINED",
+        "providerUrgency": "NOT_DEFINED"
+       }
+      }
+     ],
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "baseScore": 6.5,
+        "baseSeverity": "MEDIUM",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "HIGH",
+        "integrityImpact": "NONE",
+        "availabilityImpact": "NONE"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 3.6
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2026-04-15T18:45:45.527327Z",
+        "id": "CVE-2025-12141",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "yes"
+         },
+         {
+          "technicalImpact": "partial"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "security@grafana.com",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-200"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.0.0",
+          "versionEndIncluding": "12.3.0",
+          "matchCriteriaId": "1DDFD2FD-7573-4993-8C82-2DBA97D95956"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2025-12141/",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-21727",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2026-04-15T20:16:34.290",
+    "lastModified": "2026-06-17T13:20:05.787",
+    "vulnStatus": "Analyzed",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "---\ntitle: Cross-Tenant Legacy Correlation Disclosure and Deletion\ndraft: false\nhero:\n  image: /static/img/heros/hero-legal2.svg\n  content: \"# Cross-Tenant Legacy Correlation Disclosure and Deletion\"\ndate: 2026-01-29\nproduct: Grafana\nseverity: Low\ncve: CVE-2026-21727\ncvss_score: \"3.3\"\ncvss_vector: \"CVSS:3.3/AV:N/AC:H/PR:H/UI:N/S:U/C:L/I:L/A:N\"\nfixed_versions:\n  - \">=11.6.11 >=12.0.9 >=12.1.6 >=12.2.4\"\n---\nA cross-tenant isolation vulnerability was found in Grafana’s Correlations feature affecting legacy correlation records. Due to a backward compatibility condition allowing org_id = 0 records to be returned across organizations, a user with datasource management privileges could read and permanently delete legacy correlation data belonging to another organization. This issue affects correlations created prior to Grafana 10.2 and is fixed in >=11.6.11, >=12.0.9, >=12.1.6, and >=12.2.4.\n\nThanks to Gyu-hyeok Lee (g2h) for reporting this vulnerability."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana Correlations",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "10.2.0",
+          "lessThan": "12.4.0",
+          "versionType": "semver",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:L/I:L/A:N",
+        "baseScore": 3.3,
+        "baseSeverity": "LOW",
+        "attackVector": "NETWORK",
+        "attackComplexity": "HIGH",
+        "privilegesRequired": "HIGH",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "LOW",
+        "integrityImpact": "LOW",
+        "availabilityImpact": "NONE"
+       },
+       "exploitabilityScore": 0.7,
+       "impactScore": 2.5
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2026-04-15T19:56:51.668906Z",
+        "id": "CVE-2026-21727",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "partial"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-732"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "11.6.11",
+          "matchCriteriaId": "E222AE63-CF86-4357-8D11-A35DCB08CF04"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.0.0",
+          "versionEndExcluding": "12.0.9",
+          "matchCriteriaId": "303497E8-487F-438B-BD49-0B5494FE1D9C"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.1.0",
+          "versionEndExcluding": "12.1.6",
+          "matchCriteriaId": "6DFA2773-579E-444B-A8DC-200D8211D231"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.2.0",
+          "versionEndExcluding": "12.2.4",
+          "matchCriteriaId": "C2BDFDFB-565D-4E2C-B32F-E4B66630CA19"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.3.0",
+          "versionEndExcluding": "12.3.3",
+          "matchCriteriaId": "E33CA4BF-8698-4307-87FB-7C6B56287003"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-21727",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-28374",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2026-05-13T20:16:19.583",
+    "lastModified": "2026-06-17T13:20:14.370",
+    "vulnStatus": "Analyzed",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Editors could delete any annotation, even those they do not have read access to. The editor user cannot create or read the annotations."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana OSS",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "8.5.0",
+          "lessThanOrEqual": "11.6.14",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "11.6.14",
+          "lessThan": "11.6.14+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.0.0",
+          "lessThanOrEqual": "12.2.8",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.2.8",
+          "lessThan": "12.2.8+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.0",
+          "lessThanOrEqual": "12.3.6",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.6",
+          "lessThan": "12.3.6+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.0",
+          "lessThanOrEqual": "12.4.3",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.3",
+          "lessThan": "12.4.3+security-02",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.0",
+          "lessThanOrEqual": "13.0.1",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.1",
+          "lessThan": "13.0.1+security-01",
+          "versionType": "custom",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+        "baseScore": 4.3,
+        "baseSeverity": "MEDIUM",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "NONE",
+        "integrityImpact": "LOW",
+        "availabilityImpact": "NONE"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 1.4
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2026-05-14T12:32:58.713813Z",
+        "id": "CVE-2026-28374",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "partial"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-284"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.5.0",
+          "versionEndExcluding": "11.6.14",
+          "matchCriteriaId": "3EB52192-B43E-44FD-A838-245DD579DF4E"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.2.0",
+          "versionEndExcluding": "12.2.8",
+          "matchCriteriaId": "37747AB2-8B5F-4BD3-860E-0C092A9F78F0"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.3.0",
+          "versionEndExcluding": "12.3.6",
+          "matchCriteriaId": "870FE01F-86F1-4734-9CC3-6FC9AF3012C5"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.4.0",
+          "versionEndExcluding": "12.4.3",
+          "matchCriteriaId": "4451FBC6-6277-4DD8-B143-0DAE82175D9A"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:-:*:*:*:*:*:*",
+          "matchCriteriaId": "548C63DC-4E7F-4D9E-B2F0-AB24A66E0F7F"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5F103470-1371-498E-9442-11EA7C2E3A6B"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:-:*:*:*:*:*:*",
+          "matchCriteriaId": "4ACC0DB6-8BC4-4975-AD26-D41F69571EF6"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "9EBE773D-17BB-4402-B0B8-74D3DD79B32C"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:-:*:*:*:*:*:*",
+          "matchCriteriaId": "6A58801D-1713-4A52-8713-9DD31F75698D"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5C930B25-FD06-477C-B226-DEB486A46DAA"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.4.3:-:*:*:*:*:*:*",
+          "matchCriteriaId": "172F03B1-E693-4EF3-90A0-D40773E4ACB4"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "0F0B8E4F-ADE7-4594-9241-966B1F0BC440"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.1:-:*:*:*:*:*:*",
+          "matchCriteriaId": "2AD87DC5-DF20-4993-A11B-91EBB313A40A"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-28374",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-28376",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2026-05-13T20:16:19.760",
+    "lastModified": "2026-06-17T13:20:14.627",
+    "vulnStatus": "Analyzed",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "The Grafana Live push endpoint can be exploited to cause unbounded memory allocation by sending a large or streaming request body, potentially leading to out-of-memory conditions. An authenticated user with access to the Grafana Live API can trigger this issue."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana OSS",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "8.0.0",
+          "lessThanOrEqual": "11.6.14",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "11.6.14",
+          "lessThan": "11.6.14+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.0.0",
+          "lessThanOrEqual": "12.2.8",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.2.8",
+          "lessThan": "12.2.8+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.0",
+          "lessThanOrEqual": "12.3.6",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.6",
+          "lessThan": "12.3.6+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.0",
+          "lessThanOrEqual": "12.4.3",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.3",
+          "lessThan": "12.4.3+security-02",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.0",
+          "lessThanOrEqual": "13.0.1",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.1",
+          "lessThan": "13.0.1+security-01",
+          "versionType": "custom",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+        "baseScore": 6.5,
+        "baseSeverity": "MEDIUM",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "NONE",
+        "integrityImpact": "NONE",
+        "availabilityImpact": "HIGH"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 3.6
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2026-05-14T18:10:50.762919Z",
+        "id": "CVE-2026-28376",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "partial"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-770"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.0.0",
+          "versionEndExcluding": "11.6.14",
+          "matchCriteriaId": "8E135E10-C076-4250-A33D-ACFE7A77DB9D"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.0.0",
+          "versionEndExcluding": "12.2.8",
+          "matchCriteriaId": "80B49F3F-8139-4DEB-971F-1B4F05BDE98E"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.3.0",
+          "versionEndExcluding": "12.3.6",
+          "matchCriteriaId": "870FE01F-86F1-4734-9CC3-6FC9AF3012C5"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.4.0",
+          "versionEndExcluding": "12.4.3",
+          "matchCriteriaId": "4451FBC6-6277-4DD8-B143-0DAE82175D9A"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:-:*:*:*:*:*:*",
+          "matchCriteriaId": "548C63DC-4E7F-4D9E-B2F0-AB24A66E0F7F"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5F103470-1371-498E-9442-11EA7C2E3A6B"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:-:*:*:*:*:*:*",
+          "matchCriteriaId": "4ACC0DB6-8BC4-4975-AD26-D41F69571EF6"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "9EBE773D-17BB-4402-B0B8-74D3DD79B32C"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:-:*:*:*:*:*:*",
+          "matchCriteriaId": "6A58801D-1713-4A52-8713-9DD31F75698D"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5C930B25-FD06-477C-B226-DEB486A46DAA"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.4.3:-:*:*:*:*:*:*",
+          "matchCriteriaId": "172F03B1-E693-4EF3-90A0-D40773E4ACB4"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "0F0B8E4F-ADE7-4594-9241-966B1F0BC440"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.1:-:*:*:*:*:*:*",
+          "matchCriteriaId": "2AD87DC5-DF20-4993-A11B-91EBB313A40A"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-28376",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-28379",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2026-05-13T20:16:19.920",
+    "lastModified": "2026-06-17T13:20:14.880",
+    "vulnStatus": "Analyzed",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "A race condition in Grafana Live allows authenticated users with Viewer role to trigger a server crash by sending concurrent requests that cause a fatal map access error. This results in complete service unavailability requiring restart of the Grafana server."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana OSS",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "8.2.0",
+          "lessThanOrEqual": "11.6.14",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "11.6.14",
+          "lessThan": "11.6.14+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.0.0",
+          "lessThanOrEqual": "12.2.8",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.2.8",
+          "lessThan": "12.2.8+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.0",
+          "lessThanOrEqual": "12.3.6",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.6",
+          "lessThan": "12.3.6+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.0",
+          "lessThanOrEqual": "12.4.3",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.3",
+          "lessThan": "12.4.3+security-02",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.0",
+          "lessThanOrEqual": "13.0.1",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.1",
+          "lessThan": "13.0.1+security-01",
+          "versionType": "custom",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+        "baseScore": 6.5,
+        "baseSeverity": "MEDIUM",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "NONE",
+        "integrityImpact": "NONE",
+        "availabilityImpact": "HIGH"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 3.6
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2026-05-14T18:12:23.118907Z",
+        "id": "CVE-2026-28379",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "partial"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-362"
+       }
+      ]
+     },
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-362"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.5.0",
+          "versionEndExcluding": "11.6.14",
+          "matchCriteriaId": "3EB52192-B43E-44FD-A838-245DD579DF4E"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.2.0",
+          "versionEndExcluding": "12.2.8",
+          "matchCriteriaId": "37747AB2-8B5F-4BD3-860E-0C092A9F78F0"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.3.0",
+          "versionEndExcluding": "12.3.6",
+          "matchCriteriaId": "870FE01F-86F1-4734-9CC3-6FC9AF3012C5"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.4.0",
+          "versionEndExcluding": "12.4.3",
+          "matchCriteriaId": "4451FBC6-6277-4DD8-B143-0DAE82175D9A"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:-:*:*:*:*:*:*",
+          "matchCriteriaId": "548C63DC-4E7F-4D9E-B2F0-AB24A66E0F7F"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5F103470-1371-498E-9442-11EA7C2E3A6B"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:-:*:*:*:*:*:*",
+          "matchCriteriaId": "4ACC0DB6-8BC4-4975-AD26-D41F69571EF6"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "9EBE773D-17BB-4402-B0B8-74D3DD79B32C"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:-:*:*:*:*:*:*",
+          "matchCriteriaId": "6A58801D-1713-4A52-8713-9DD31F75698D"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5C930B25-FD06-477C-B226-DEB486A46DAA"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.4.3:-:*:*:*:*:*:*",
+          "matchCriteriaId": "172F03B1-E693-4EF3-90A0-D40773E4ACB4"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "0F0B8E4F-ADE7-4594-9241-966B1F0BC440"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.1:-:*:*:*:*:*:*",
+          "matchCriteriaId": "2AD87DC5-DF20-4993-A11B-91EBB313A40A"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-28379",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-28380",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2026-05-13T20:16:20.023",
+    "lastModified": "2026-06-17T13:20:14.997",
+    "vulnStatus": "Analyzed",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Any Editor could delete any snapshot, even if they have no access to read or write them."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana OSS",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "9.4.0",
+          "lessThanOrEqual": "11.6.14",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "11.6.14",
+          "lessThan": "11.6.14+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.0.0",
+          "lessThanOrEqual": "12.2.8",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.2.8",
+          "lessThan": "12.2.8+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.0",
+          "lessThanOrEqual": "12.3.6",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.6",
+          "lessThan": "12.3.6+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.0",
+          "lessThanOrEqual": "12.4.3",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.3",
+          "lessThan": "12.4.3+security-02",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.0",
+          "lessThanOrEqual": "13.0.1",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.1",
+          "lessThan": "13.0.1+security-01",
+          "versionType": "custom",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+        "baseScore": 6.5,
+        "baseSeverity": "MEDIUM",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "NONE",
+        "integrityImpact": "HIGH",
+        "availabilityImpact": "NONE"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 3.6
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2026-05-14T15:54:58.435055Z",
+        "id": "CVE-2026-28380",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "partial"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-862"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.5.0",
+          "versionEndExcluding": "11.6.14",
+          "matchCriteriaId": "3EB52192-B43E-44FD-A838-245DD579DF4E"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.2.0",
+          "versionEndExcluding": "12.2.8",
+          "matchCriteriaId": "37747AB2-8B5F-4BD3-860E-0C092A9F78F0"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.3.0",
+          "versionEndExcluding": "12.3.6",
+          "matchCriteriaId": "870FE01F-86F1-4734-9CC3-6FC9AF3012C5"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.4.0",
+          "versionEndExcluding": "12.4.3",
+          "matchCriteriaId": "4451FBC6-6277-4DD8-B143-0DAE82175D9A"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:-:*:*:*:*:*:*",
+          "matchCriteriaId": "548C63DC-4E7F-4D9E-B2F0-AB24A66E0F7F"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5F103470-1371-498E-9442-11EA7C2E3A6B"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:-:*:*:*:*:*:*",
+          "matchCriteriaId": "4ACC0DB6-8BC4-4975-AD26-D41F69571EF6"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "9EBE773D-17BB-4402-B0B8-74D3DD79B32C"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:-:*:*:*:*:*:*",
+          "matchCriteriaId": "6A58801D-1713-4A52-8713-9DD31F75698D"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5C930B25-FD06-477C-B226-DEB486A46DAA"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.4.3:-:*:*:*:*:*:*",
+          "matchCriteriaId": "172F03B1-E693-4EF3-90A0-D40773E4ACB4"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "0F0B8E4F-ADE7-4594-9241-966B1F0BC440"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.1:-:*:*:*:*:*:*",
+          "matchCriteriaId": "2AD87DC5-DF20-4993-A11B-91EBB313A40A"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-28380",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-28383",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2026-05-13T20:16:20.130",
+    "lastModified": "2026-06-17T13:20:15.113",
+    "vulnStatus": "Analyzed",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "A request to the Grafana plugin resources endpoint can cause unbounded memory allocation by reading the entire request body into memory. An authenticated user can exploit this to trigger an out-of-memory condition, potentially causing a denial of service."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana OSS",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "6.7.0",
+          "lessThanOrEqual": "11.6.14",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "11.6.14",
+          "lessThan": "11.6.14+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.0.0",
+          "lessThanOrEqual": "12.2.8",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.2.8",
+          "lessThan": "12.2.8+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.0",
+          "lessThanOrEqual": "12.3.6",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.6",
+          "lessThan": "12.3.6+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.0",
+          "lessThanOrEqual": "12.4.3",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.3",
+          "lessThan": "12.4.3+security-02",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.0",
+          "lessThanOrEqual": "13.0.1",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.1",
+          "lessThan": "13.0.1+security-01",
+          "versionType": "custom",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+        "baseScore": 6.5,
+        "baseSeverity": "MEDIUM",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "NONE",
+        "integrityImpact": "NONE",
+        "availabilityImpact": "HIGH"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 3.6
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2026-05-14T12:35:48.301448Z",
+        "id": "CVE-2026-28383",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "partial"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-770"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.5.0",
+          "versionEndExcluding": "11.6.14",
+          "matchCriteriaId": "3EB52192-B43E-44FD-A838-245DD579DF4E"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.2.0",
+          "versionEndExcluding": "12.2.8",
+          "matchCriteriaId": "37747AB2-8B5F-4BD3-860E-0C092A9F78F0"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.3.0",
+          "versionEndExcluding": "12.3.6",
+          "matchCriteriaId": "870FE01F-86F1-4734-9CC3-6FC9AF3012C5"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.4.0",
+          "versionEndExcluding": "12.4.3",
+          "matchCriteriaId": "4451FBC6-6277-4DD8-B143-0DAE82175D9A"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:-:*:*:*:*:*:*",
+          "matchCriteriaId": "548C63DC-4E7F-4D9E-B2F0-AB24A66E0F7F"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5F103470-1371-498E-9442-11EA7C2E3A6B"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:-:*:*:*:*:*:*",
+          "matchCriteriaId": "4ACC0DB6-8BC4-4975-AD26-D41F69571EF6"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "9EBE773D-17BB-4402-B0B8-74D3DD79B32C"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:-:*:*:*:*:*:*",
+          "matchCriteriaId": "6A58801D-1713-4A52-8713-9DD31F75698D"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5C930B25-FD06-477C-B226-DEB486A46DAA"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.4.3:-:*:*:*:*:*:*",
+          "matchCriteriaId": "172F03B1-E693-4EF3-90A0-D40773E4ACB4"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "0F0B8E4F-ADE7-4594-9241-966B1F0BC440"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.1:-:*:*:*:*:*:*",
+          "matchCriteriaId": "2AD87DC5-DF20-4993-A11B-91EBB313A40A"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-28383",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-33376",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2026-05-13T20:16:20.367",
+    "lastModified": "2026-06-17T13:20:16.480",
+    "vulnStatus": "Analyzed",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "When using an IPv6 allow-list for the Auth Proxy feature, it defaults to /32 addresses. Addresses specifying a mask explicitly are not affected; to mitigate easily, add the desired mask (usually /128) to the addresses. Only auth proxy is affected; Okta, SAML, LDAP, etc are unaffected here."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana OSS",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "9.4.0",
+          "lessThanOrEqual": "11.6.14",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "11.6.14",
+          "lessThan": "11.6.14+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.0.0",
+          "lessThanOrEqual": "12.2.8",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.2.8",
+          "lessThan": "12.2.8+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.0",
+          "lessThanOrEqual": "12.3.6",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.6",
+          "lessThan": "12.3.6+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.0",
+          "lessThanOrEqual": "12.4.3",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.3",
+          "lessThan": "12.4.3+security-02",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.0",
+          "lessThanOrEqual": "13.0.1",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.1",
+          "lessThan": "13.0.1+security-01",
+          "versionType": "custom",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "baseScore": 7.4,
+        "baseSeverity": "HIGH",
+        "attackVector": "NETWORK",
+        "attackComplexity": "HIGH",
+        "privilegesRequired": "NONE",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "HIGH",
+        "integrityImpact": "HIGH",
+        "availabilityImpact": "NONE"
+       },
+       "exploitabilityScore": 2.2,
+       "impactScore": 5.2
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2026-05-15T00:00:00+00:00",
+        "id": "CVE-2026-33376",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "total"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-1188"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.5.0",
+          "versionEndExcluding": "11.6.14",
+          "matchCriteriaId": "3EB52192-B43E-44FD-A838-245DD579DF4E"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.2.0",
+          "versionEndExcluding": "12.2.8",
+          "matchCriteriaId": "37747AB2-8B5F-4BD3-860E-0C092A9F78F0"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.3.0",
+          "versionEndExcluding": "12.3.6",
+          "matchCriteriaId": "870FE01F-86F1-4734-9CC3-6FC9AF3012C5"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.4.0",
+          "versionEndExcluding": "12.4.3",
+          "matchCriteriaId": "4451FBC6-6277-4DD8-B143-0DAE82175D9A"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:-:*:*:*:*:*:*",
+          "matchCriteriaId": "548C63DC-4E7F-4D9E-B2F0-AB24A66E0F7F"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5F103470-1371-498E-9442-11EA7C2E3A6B"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:-:*:*:*:*:*:*",
+          "matchCriteriaId": "4ACC0DB6-8BC4-4975-AD26-D41F69571EF6"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "9EBE773D-17BB-4402-B0B8-74D3DD79B32C"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:-:*:*:*:*:*:*",
+          "matchCriteriaId": "6A58801D-1713-4A52-8713-9DD31F75698D"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5C930B25-FD06-477C-B226-DEB486A46DAA"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.4.3:-:*:*:*:*:*:*",
+          "matchCriteriaId": "172F03B1-E693-4EF3-90A0-D40773E4ACB4"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "0F0B8E4F-ADE7-4594-9241-966B1F0BC440"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.1:-:*:*:*:*:*:*",
+          "matchCriteriaId": "2AD87DC5-DF20-4993-A11B-91EBB313A40A"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-33376",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-33377",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2026-05-13T20:16:20.470",
+    "lastModified": "2026-06-17T13:20:16.610",
+    "vulnStatus": "Analyzed",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "An Editor can overwrite a dashboard not owned by them to acquire admin on that specific dashboard. The user must have write access to the dashboard to escalate privilege."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana OSS",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "8.5.0",
+          "lessThanOrEqual": "11.6.14",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "11.6.14",
+          "lessThan": "11.6.14+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.0.0",
+          "lessThanOrEqual": "12.2.8",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.2.8",
+          "lessThan": "12.2.8+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.0",
+          "lessThanOrEqual": "12.3.6",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.6",
+          "lessThan": "12.3.6+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.0",
+          "lessThanOrEqual": "12.4.3",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.3",
+          "lessThan": "12.4.3+security-02",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.0",
+          "lessThanOrEqual": "13.0.1",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.1",
+          "lessThan": "13.0.1+security-01",
+          "versionType": "custom",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:N",
+        "baseScore": 7.1,
+        "baseSeverity": "HIGH",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "LOW",
+        "integrityImpact": "HIGH",
+        "availabilityImpact": "NONE"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 4.2
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2026-05-16T03:55:59.661383Z",
+        "id": "CVE-2026-33377",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "total"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-287"
+       }
+      ]
+     },
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-284"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.5.0",
+          "versionEndExcluding": "11.6.14",
+          "matchCriteriaId": "3EB52192-B43E-44FD-A838-245DD579DF4E"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.2.0",
+          "versionEndExcluding": "12.2.8",
+          "matchCriteriaId": "37747AB2-8B5F-4BD3-860E-0C092A9F78F0"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.3.0",
+          "versionEndExcluding": "12.3.6",
+          "matchCriteriaId": "870FE01F-86F1-4734-9CC3-6FC9AF3012C5"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.4.0",
+          "versionEndExcluding": "12.4.3",
+          "matchCriteriaId": "4451FBC6-6277-4DD8-B143-0DAE82175D9A"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:-:*:*:*:*:*:*",
+          "matchCriteriaId": "548C63DC-4E7F-4D9E-B2F0-AB24A66E0F7F"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5F103470-1371-498E-9442-11EA7C2E3A6B"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:-:*:*:*:*:*:*",
+          "matchCriteriaId": "4ACC0DB6-8BC4-4975-AD26-D41F69571EF6"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "9EBE773D-17BB-4402-B0B8-74D3DD79B32C"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:-:*:*:*:*:*:*",
+          "matchCriteriaId": "6A58801D-1713-4A52-8713-9DD31F75698D"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5C930B25-FD06-477C-B226-DEB486A46DAA"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.4.3:-:*:*:*:*:*:*",
+          "matchCriteriaId": "172F03B1-E693-4EF3-90A0-D40773E4ACB4"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "0F0B8E4F-ADE7-4594-9241-966B1F0BC440"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.1:-:*:*:*:*:*:*",
+          "matchCriteriaId": "2AD87DC5-DF20-4993-A11B-91EBB313A40A"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-33377",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-33378",
+    "sourceIdentifier": "security@grafana.com",
+    "published": "2026-05-13T20:16:20.583",
+    "lastModified": "2026-06-17T13:20:16.740",
+    "vulnStatus": "Analyzed",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Using the $__timeGroup macro, one can achieve an OOM by overloading the server. This requires a SQL datasource. If the server is set up to auto-restart, the impact is minimal or non-existent, as the attack can take upwards of half an hour to crash the server."
+     }
+    ],
+    "affected": [
+     {
+      "source": "security@grafana.com",
+      "affectedData": [
+       {
+        "vendor": "Grafana",
+        "product": "Grafana OSS",
+        "defaultStatus": "unaffected",
+        "versions": [
+         {
+          "version": "8.0.0",
+          "lessThanOrEqual": "11.6.14",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "11.6.14",
+          "lessThan": "11.6.14+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.0.0",
+          "lessThanOrEqual": "12.2.8",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.2.8",
+          "lessThan": "12.2.8+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.0",
+          "lessThanOrEqual": "12.3.6",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.3.6",
+          "lessThan": "12.3.6+security-04",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.0",
+          "lessThanOrEqual": "12.4.3",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "12.4.3",
+          "lessThan": "12.4.3+security-02",
+          "versionType": "custom",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.0",
+          "lessThanOrEqual": "13.0.1",
+          "versionType": "semver",
+          "status": "affected"
+         },
+         {
+          "version": "13.0.1",
+          "lessThan": "13.0.1+security-01",
+          "versionType": "custom",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "security@grafana.com",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+        "baseScore": 6.5,
+        "baseSeverity": "MEDIUM",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "NONE",
+        "integrityImpact": "NONE",
+        "availabilityImpact": "HIGH"
+       },
+       "exploitabilityScore": 2.8,
+       "impactScore": 3.6
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2026-05-14T12:33:44.094482Z",
+        "id": "CVE-2026-33378",
+        "options": [
+         {
+          "exploitation": "none"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "partial"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-400"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "8.0.0",
+          "versionEndExcluding": "11.6.14",
+          "matchCriteriaId": "8E135E10-C076-4250-A33D-ACFE7A77DB9D"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.0.0",
+          "versionEndExcluding": "12.2.8",
+          "matchCriteriaId": "80B49F3F-8139-4DEB-971F-1B4F05BDE98E"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.3.0",
+          "versionEndExcluding": "12.3.6",
+          "matchCriteriaId": "870FE01F-86F1-4734-9CC3-6FC9AF3012C5"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "12.4.0",
+          "versionEndExcluding": "12.4.3",
+          "matchCriteriaId": "4451FBC6-6277-4DD8-B143-0DAE82175D9A"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:-:*:*:*:*:*:*",
+          "matchCriteriaId": "548C63DC-4E7F-4D9E-B2F0-AB24A66E0F7F"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:11.6.14:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5F103470-1371-498E-9442-11EA7C2E3A6B"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:-:*:*:*:*:*:*",
+          "matchCriteriaId": "4ACC0DB6-8BC4-4975-AD26-D41F69571EF6"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.2.8:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "9EBE773D-17BB-4402-B0B8-74D3DD79B32C"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:-:*:*:*:*:*:*",
+          "matchCriteriaId": "6A58801D-1713-4A52-8713-9DD31F75698D"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.3.6:security01:*:*:*:*:*:*",
+          "matchCriteriaId": "5C930B25-FD06-477C-B226-DEB486A46DAA"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:12.4.3:-:*:*:*:*:*:*",
+          "matchCriteriaId": "172F03B1-E693-4EF3-90A0-D40773E4ACB4"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "0F0B8E4F-ADE7-4594-9241-966B1F0BC440"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:grafana:grafana:13.0.1:-:*:*:*:*:*:*",
+          "matchCriteriaId": "2AD87DC5-DF20-4993-A11B-91EBB313A40A"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-33378",
+      "source": "security@grafana.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

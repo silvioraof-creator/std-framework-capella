@@ -1,0 +1,72 @@
+{
+  "$comment": "Mapa de alocacao componente -> elementos ARCADIA. UNICO campo do corpus com julgamento humano (PIPELINE_SPEC_2026-07-19.md 1.4 regra 3). Versionado a parte do dataset, deliberadamente: alteracoes de alocacao sao decisoes de modelagem e devem aparecer no diff como tal, nao diluidas na regeneracao do corpus.",
+  "schema_version": "1.0",
+  "declared_by": "Sessao B",
+  "declared_date": "2026-07-19",
+  "scope_tier_rationale": {
+    "stack_derived": "Componente presente no closure real: dependencia transitiva de 03_space_simulator/backend/requirements.txt, import efetivo no codigo dos segmentos, ou sistema operacional declarado no PA.",
+    "representative_cots": "Componente da pilha COTS tipica de sistema espacial, sem uso direto no repositorio. Incluido por decisao de modelagem do autor (leitura (b), STD_DATA_AUDIT_2026-07-18.md secao 4). Nenhuma entrada sai do corpus por causa desta etiqueta -- ela torna a decisao auditavel.",
+    "os_base_libraries_note": "glibc, openssl, curl, xz-utils e python sao bibliotecas base de um Debian 12. O PA (PA_HARDWARE_SOFTWARE_TRACEABILITY_MATRIX.md SW_OS_003) declara o SO mas NAO enumera um manifest de pacotes. Sem manifest declarado, enumerar exatamente estas cinco seria heranca do corpus antigo, nao derivacao. Ficam portanto como representative_cots; o proprio debian_linux 12 entra como stack_derived, pois esse sim e declarado. Se um manifest for levantado do dispositivo real (dpkg -l), estas migram para stack_derived e a mudanca aparece neste arquivo."
+  },
+  "physical_components": {
+    "$comment": "IDs REAIS do PA (02_Physical_Components.md). Os identificadores PC_CRYPTO_001, PC_GROUND_001, PC_OBC_001, PC_RPI_CM4_001 e PC_INTEG_CHK_001 -- usados no corpus antigo e na tese -- NAO existem neste modelo. Achado registrado em 2026-07-19; correcao na tese e da Sessao A.",
+    "PC_001": "Covert Message Encoder (Encoder Manager) -- PN_GROUND, LC_ENC_001, Python 3.11",
+    "PC_002": "TCP-Hybla Covert Channel Sender -- PN_GROUND, LC_TCP_SND_001, GNU Radio 3.10",
+    "PC_003": "Message Fragmenter with Reed-Solomon FEC -- PN_GROUND, LC_FRAG_001, reedsolo 1.7",
+    "PC_004": "Integrity Validator (SHA-256 HMAC) -- PN_GROUND, LC_INTEG_VAL_001, PyCryptodome 3.19",
+    "PC_005": "Space Channel Simulator (Orbital Mechanics) -- PN_CHANNEL, LC_CHAN_001, Skyfield 1.46",
+    "PC_006": "Noise Injector (BER, AWGN, Fading) -- PN_CHANNEL, LC_NOISE_001, GNU Radio 3.10",
+    "PC_007": "TCP-Hybla Covert Channel Receiver -- PN_SPACE, LC_TCP_RX_001, GNU Radio 3.10",
+    "PC_008": "Covert Message Decoder (Decoder Manager) -- PN_SPACE, LC_DEC_001, NumPy 1.24",
+    "PC_009": "Message Reassembler with Reed-Solomon FEC -- PN_SPACE, LC_REASM_001, reedsolo 1.7",
+    "PC_010": "Integrity Checker (SHA-256 HMAC Verification) -- PN_SPACE, LC_INTEG_CHK_001, PyCryptodome 3.18",
+    "PC_011": "Telemetry Collector -- PN_MONITORING, LC_TELEM_001, InfluxDB 2.7",
+    "PC_012": "Performance Analyzer -- PN_MONITORING, LC_PERF_001, Grafana 10.2"
+  },
+  "allocation_rules": [
+    {
+      "match": "pa:declared_software",
+      "sa": "SF_12",
+      "oa": "OC_002",
+      "scope_tier": "stack_derived",
+      "rationale": "Software declarado por componente fisico no PA (02_Physical_Components.md, PC_001..PC_012). PA e LA vem do proprio modelo -- nao sao julgamento novo introduzido aqui; apenas SA e OA sao atribuidos por esta regra. E a fonte primaria do corpus: descreve o SISTEMA MODELADO. O closure de backend/requirements.txt descreve o APARATO EXPERIMENTAL e esta declarado nas exclusoes."
+    },
+    {
+      "match": "os:declared",
+      "pa": "PC_007",
+      "la": "LC_TCP_RX_001",
+      "sa": "SF_TRA_001",
+      "oa": "OC_002",
+      "scope_tier": "stack_derived",
+      "rationale": "Sistema operacional declarado no PA (SW_OS_002/003). Nao enumerado no corpus -- CPE de nivel de SO casa com milhares de CVEs e qualquer recorte seria truncamento arbitrario."
+    },
+    {
+      "match": "cots:representative",
+      "pa": "PC_001",
+      "la": "LC_ENC_001",
+      "sa": "SF_12",
+      "oa": "OC_002",
+      "scope_tier": "representative_cots",
+      "rationale": "ALOCACAO PROVISORIA. Com o PA real levantado (2026-07-19), os componentes representative_cots nao tem ancora no modelo: o PA declara sua propria pilha por componente fisico, e django/netty/scikit-learn/aiohttp nao aparecem nela. A decisao (b) do autor os manteve quando a alternativa era o closure do aparato; essa premissa mudou. Alocacao provisoria a PC_001 ate o autor decidir se o Tier C sobrevive a leitura PA-real."
+    }
+  ],
+  "component_overrides": {
+    "$comment": "Alocacoes por componente que divergem da regra. Cada uma exige justificativa.",
+    "netty": {
+      "pa": "PC_002",
+      "la": "LC_TCP_SND_001",
+      "sa": "SF_TRA_001",
+      "oa": "OC_002",
+      "scope_tier": "representative_cots",
+      "rationale": "Biblioteca de rede Java. Nao ha JVM em nenhum componente do PA; permanece como COTS representativo de pilha de comunicacao terrestre, nunca como stack_derived. Candidato forte a remocao sob a leitura PA-real."
+    },
+    "cryptography": {
+      "pa": "PC_010",
+      "la": "LC_INTEG_CHK_001",
+      "sa": "SF_12",
+      "oa": "OC_002",
+      "scope_tier": "representative_cots",
+      "rationale": "Zero imports diretos no repositorio (AST, 2026-07-19). CRITICO: o PA declara PyCryptodome 3.18 no PC_010, NAO pyca/cryptography -- logo o exemplo trabalhado do Cap4 (CVE-2023-23931) esta ancorado na biblioteca errada. Alocado aqui ao PC_010 apenas para preservar a rastreabilidade da discussao; a correcao do exemplo e decisao do autor. PIPELINE_SPEC 1.4 regra 4 proibe adicionar a dependencia ao codigo para preservar o exemplo."
+    }
+  }
+}

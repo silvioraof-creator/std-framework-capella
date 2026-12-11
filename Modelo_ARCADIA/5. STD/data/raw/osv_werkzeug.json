@@ -1,0 +1,2443 @@
+{
+ "vulns": [
+  {
+   "id": "GHSA-29vq-49wr-vm6x",
+   "summary": " Werkzeug safe_join() allows Windows special device names",
+   "details": "Werkzeug's `safe_join` function allows Windows device names as filenames if when preceded by other path segments.\n\nThis was previously reported as https://github.com/pallets/werkzeug/security/advisories/GHSA-hgf8-39gv-g3f2, but the added filtering failed to account for the fact that `safe_join` accepts paths with multiple segments, such as `example/NUL`.\n\n`send_from_directory` uses `safe_join` to safely serve files at user-specified paths under a directory. If the application is running on Windows, and the requested path ends with a special device name, the file will be opened successfully, but reading will hang indefinitely.",
+   "aliases": [
+    "CVE-2026-27199",
+    "PYSEC-2026-2320"
+   ],
+   "modified": "2026-07-13T07:26:55.904978535Z",
+   "published": "2026-02-19T20:32:45Z",
+   "related": [
+    "CGA-jg4m-jpv8-h6f8"
+   ],
+   "database_specific": {
+    "cwe_ids": [
+     "CWE-67"
+    ],
+    "github_reviewed_at": "2026-02-19T20:32:45Z",
+    "github_reviewed": true,
+    "nvd_published_at": "2026-02-21T06:17:00Z",
+    "severity": "MODERATE"
+   },
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-29vq-49wr-vm6x"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27199"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/f407712fdc60a09c2b3f4fe7db557703e5d9338d"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/pallets/werkzeug"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/releases/tag/3.1.6"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.1.6"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "0.1",
+      "0.10",
+      "0.10.1",
+      "0.10.2",
+      "0.10.3",
+      "0.10.4",
+      "0.11",
+      "0.11.1",
+      "0.11.10",
+      "0.11.11",
+      "0.11.12",
+      "0.11.13",
+      "0.11.14",
+      "0.11.15",
+      "0.11.2",
+      "0.11.3",
+      "0.11.4",
+      "0.11.5",
+      "0.11.6",
+      "0.11.7",
+      "0.11.8",
+      "0.11.9",
+      "0.12",
+      "0.12.1",
+      "0.12.2",
+      "0.13",
+      "0.14",
+      "0.14.1",
+      "0.15.0",
+      "0.15.1",
+      "0.15.2",
+      "0.15.3",
+      "0.15.4",
+      "0.15.5",
+      "0.15.6",
+      "0.16.0",
+      "0.16.1",
+      "0.2",
+      "0.3",
+      "0.3.1",
+      "0.4",
+      "0.4.1",
+      "0.5",
+      "0.5.1",
+      "0.6",
+      "0.6.1",
+      "0.6.2",
+      "0.7",
+      "0.7.1",
+      "0.7.2",
+      "0.8",
+      "0.8.1",
+      "0.8.2",
+      "0.8.3",
+      "0.9",
+      "0.9.1",
+      "0.9.2",
+      "0.9.3",
+      "0.9.4",
+      "0.9.5",
+      "0.9.6",
+      "1.0.0",
+      "1.0.0rc1",
+      "1.0.1",
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7",
+      "2.3.8",
+      "3.0.0",
+      "3.0.1",
+      "3.0.2",
+      "3.0.3",
+      "3.0.4",
+      "3.0.5",
+      "3.0.6",
+      "3.1.0",
+      "3.1.1",
+      "3.1.2",
+      "3.1.3",
+      "3.1.4",
+      "3.1.5"
+     ],
+     "database_specific": {
+      "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/02/GHSA-29vq-49wr-vm6x/GHSA-29vq-49wr-vm6x.json"
+     }
+    }
+   ],
+   "schema_version": "1.7.3",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-2g68-c3qc-8985",
+   "summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+   "details": "The debugger in affected versions of Werkzeug can allow an attacker to execute code on a developer's machine under some circumstances. This requires the attacker to get the developer to interact with a domain and subdomain they control, and enter the debugger PIN, but if they are successful it allows access to the debugger even if it is only running on localhost. This also requires the attacker to guess a URL in the developer's application that will trigger the debugger.",
+   "aliases": [
+    "CVE-2024-34069",
+    "PYSEC-2026-2043"
+   ],
+   "modified": "2026-07-07T17:56:15.006571356Z",
+   "published": "2024-05-06T14:21:27Z",
+   "related": [
+    "CGA-jv2v-w8c5-pw44"
+   ],
+   "database_specific": {
+    "nvd_published_at": "2024-05-06T15:15:23Z",
+    "severity": "HIGH",
+    "cwe_ids": [
+     "CWE-352"
+    ],
+    "github_reviewed_at": "2024-05-06T14:21:27Z",
+    "github_reviewed": true
+   },
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-2g68-c3qc-8985"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-34069"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/3386395b24c7371db11a5b8eaac0c91da5362692"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/pallets/werkzeug"
+    },
+    {
+     "type": "WEB",
+     "url": "https://lists.debian.org/debian-lts-announce/2025/02/msg00026.html"
+    },
+    {
+     "type": "WEB",
+     "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/H4SH32AM3CTPMAAEOIDAN7VU565LO4IR"
+    },
+    {
+     "type": "WEB",
+     "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/HFERFN7PINV4MOGMGA3DPIXJPDCYOEJZ"
+    },
+    {
+     "type": "WEB",
+     "url": "https://security.netapp.com/advisory/ntap-20240614-0004"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.0.3"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "0.1",
+      "0.10",
+      "0.10.1",
+      "0.10.2",
+      "0.10.3",
+      "0.10.4",
+      "0.11",
+      "0.11.1",
+      "0.11.10",
+      "0.11.11",
+      "0.11.12",
+      "0.11.13",
+      "0.11.14",
+      "0.11.15",
+      "0.11.2",
+      "0.11.3",
+      "0.11.4",
+      "0.11.5",
+      "0.11.6",
+      "0.11.7",
+      "0.11.8",
+      "0.11.9",
+      "0.12",
+      "0.12.1",
+      "0.12.2",
+      "0.13",
+      "0.14",
+      "0.14.1",
+      "0.15.0",
+      "0.15.1",
+      "0.15.2",
+      "0.15.3",
+      "0.15.4",
+      "0.15.5",
+      "0.15.6",
+      "0.16.0",
+      "0.16.1",
+      "0.2",
+      "0.3",
+      "0.3.1",
+      "0.4",
+      "0.4.1",
+      "0.5",
+      "0.5.1",
+      "0.6",
+      "0.6.1",
+      "0.6.2",
+      "0.7",
+      "0.7.1",
+      "0.7.2",
+      "0.8",
+      "0.8.1",
+      "0.8.2",
+      "0.8.3",
+      "0.9",
+      "0.9.1",
+      "0.9.2",
+      "0.9.3",
+      "0.9.4",
+      "0.9.5",
+      "0.9.6",
+      "1.0.0",
+      "1.0.0rc1",
+      "1.0.1",
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7",
+      "2.3.8",
+      "3.0.0",
+      "3.0.1",
+      "3.0.2"
+     ],
+     "database_specific": {
+      "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2024/05/GHSA-2g68-c3qc-8985/GHSA-2g68-c3qc-8985.json"
+     }
+    }
+   ],
+   "schema_version": "1.7.3",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-87hc-h4r5-73f7",
+   "summary": " Werkzeug safe_join() allows Windows special device names with compound extensions",
+   "details": "Werkzeug's `safe_join` function allows path segments with Windows device names that have file extensions or trailing spaces. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in every directory. Windows still accepts them with any file extension, such as `CON.txt`, or trailing spaces such as `CON `.\n\nThis was previously reported as https://github.com/pallets/werkzeug/security/advisories/GHSA-hgf8-39gv-g3f2, but the fix failed to account for compound extensions such as `CON.txt.html` or trailing spaces. It also missed some additional special names.\n\n`send_from_directory` uses `safe_join` to safely serve files at user-specified paths under a directory. If the application is running on Windows, and the requested path ends with a special device name, the file will be opened successfully, but reading will hang indefinitely.",
+   "aliases": [
+    "CVE-2026-21860",
+    "PYSEC-2026-2044"
+   ],
+   "modified": "2026-07-07T17:56:19.044748151Z",
+   "published": "2026-01-08T19:51:21Z",
+   "related": [
+    "CGA-4hv5-hj7q-c42v"
+   ],
+   "database_specific": {
+    "nvd_published_at": "2026-01-08T19:15:59Z",
+    "severity": "MODERATE",
+    "cwe_ids": [
+     "CWE-67"
+    ],
+    "github_reviewed_at": "2026-01-08T19:51:21Z",
+    "github_reviewed": true
+   },
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-87hc-h4r5-73f7"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21860"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/7ae1d254e04a0c33e241ac1cca4783ce6c875ca3"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/pallets/werkzeug"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.1.5"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "0.1",
+      "0.10",
+      "0.10.1",
+      "0.10.2",
+      "0.10.3",
+      "0.10.4",
+      "0.11",
+      "0.11.1",
+      "0.11.10",
+      "0.11.11",
+      "0.11.12",
+      "0.11.13",
+      "0.11.14",
+      "0.11.15",
+      "0.11.2",
+      "0.11.3",
+      "0.11.4",
+      "0.11.5",
+      "0.11.6",
+      "0.11.7",
+      "0.11.8",
+      "0.11.9",
+      "0.12",
+      "0.12.1",
+      "0.12.2",
+      "0.13",
+      "0.14",
+      "0.14.1",
+      "0.15.0",
+      "0.15.1",
+      "0.15.2",
+      "0.15.3",
+      "0.15.4",
+      "0.15.5",
+      "0.15.6",
+      "0.16.0",
+      "0.16.1",
+      "0.2",
+      "0.3",
+      "0.3.1",
+      "0.4",
+      "0.4.1",
+      "0.5",
+      "0.5.1",
+      "0.6",
+      "0.6.1",
+      "0.6.2",
+      "0.7",
+      "0.7.1",
+      "0.7.2",
+      "0.8",
+      "0.8.1",
+      "0.8.2",
+      "0.8.3",
+      "0.9",
+      "0.9.1",
+      "0.9.2",
+      "0.9.3",
+      "0.9.4",
+      "0.9.5",
+      "0.9.6",
+      "1.0.0",
+      "1.0.0rc1",
+      "1.0.1",
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7",
+      "2.3.8",
+      "3.0.0",
+      "3.0.1",
+      "3.0.2",
+      "3.0.3",
+      "3.0.4",
+      "3.0.5",
+      "3.0.6",
+      "3.1.0",
+      "3.1.1",
+      "3.1.2",
+      "3.1.3",
+      "3.1.4"
+     ],
+     "database_specific": {
+      "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/01/GHSA-87hc-h4r5-73f7/GHSA-87hc-h4r5-73f7.json"
+     }
+    }
+   ],
+   "schema_version": "1.7.3",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    },
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-f9vj-2wh5-fj8j",
+   "summary": "Werkzeug safe_join not safe on Windows",
+   "details": "On Python < 3.11 on Windows, `os.path.isabs()` does not catch UNC paths like `//server/share`. Werkzeug's `safe_join()` relies on this check, and so can produce a path that is not safe, potentially allowing unintended access to data. Applications using Python >= 3.11, or not using Windows, are not vulnerable.",
+   "aliases": [
+    "CVE-2024-49766",
+    "PYSEC-2026-2045"
+   ],
+   "modified": "2026-07-07T17:56:25.762524663Z",
+   "published": "2024-10-25T19:43:41Z",
+   "related": [
+    "CGA-67rq-wq88-mqrf"
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "nvd_published_at": "2024-10-25T20:15:04Z",
+    "severity": "MODERATE",
+    "cwe_ids": [
+     "CWE-22"
+    ],
+    "github_reviewed_at": "2024-10-25T19:43:41Z"
+   },
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-f9vj-2wh5-fj8j"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-49766"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/2767bcb10a7dd1c297d812cc5e6d11a474c1f092"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/pallets/werkzeug"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/releases/tag/3.0.6"
+    },
+    {
+     "type": "WEB",
+     "url": "https://security.netapp.com/advisory/ntap-20250131-0005"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.0.6"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "0.1",
+      "0.10",
+      "0.10.1",
+      "0.10.2",
+      "0.10.3",
+      "0.10.4",
+      "0.11",
+      "0.11.1",
+      "0.11.10",
+      "0.11.11",
+      "0.11.12",
+      "0.11.13",
+      "0.11.14",
+      "0.11.15",
+      "0.11.2",
+      "0.11.3",
+      "0.11.4",
+      "0.11.5",
+      "0.11.6",
+      "0.11.7",
+      "0.11.8",
+      "0.11.9",
+      "0.12",
+      "0.12.1",
+      "0.12.2",
+      "0.13",
+      "0.14",
+      "0.14.1",
+      "0.15.0",
+      "0.15.1",
+      "0.15.2",
+      "0.15.3",
+      "0.15.4",
+      "0.15.5",
+      "0.15.6",
+      "0.16.0",
+      "0.16.1",
+      "0.2",
+      "0.3",
+      "0.3.1",
+      "0.4",
+      "0.4.1",
+      "0.5",
+      "0.5.1",
+      "0.6",
+      "0.6.1",
+      "0.6.2",
+      "0.7",
+      "0.7.1",
+      "0.7.2",
+      "0.8",
+      "0.8.1",
+      "0.8.2",
+      "0.8.3",
+      "0.9",
+      "0.9.1",
+      "0.9.2",
+      "0.9.3",
+      "0.9.4",
+      "0.9.5",
+      "0.9.6",
+      "1.0.0",
+      "1.0.0rc1",
+      "1.0.1",
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7",
+      "2.3.8",
+      "3.0.0",
+      "3.0.1",
+      "3.0.2",
+      "3.0.3",
+      "3.0.4",
+      "3.0.5"
+     ],
+     "database_specific": {
+      "last_known_affected_version_range": "<= 3.0.5",
+      "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2024/10/GHSA-f9vj-2wh5-fj8j/GHSA-f9vj-2wh5-fj8j.json"
+     }
+    }
+   ],
+   "schema_version": "1.7.3",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hgf8-39gv-g3f2",
+   "summary": "Werkzeug safe_join() allows Windows special device names",
+   "details": "Werkzeug's `safe_join` function allows path segments with Windows device names. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in every directory. `send_from_directory` uses `safe_join` to safely serve files at user-specified paths under a directory. If the application is running on Windows, and the requested path ends with a special device name, the file will be opened successfully, but reading will hang indefinitely.",
+   "aliases": [
+    "CVE-2025-66221",
+    "PYSEC-2026-2046"
+   ],
+   "modified": "2026-07-07T17:57:36.044527736Z",
+   "published": "2025-12-02T00:27:38Z",
+   "related": [
+    "CGA-8wr4-34cx-82j9"
+   ],
+   "database_specific": {
+    "github_reviewed": true,
+    "nvd_published_at": "2025-11-29T03:16:00Z",
+    "severity": "MODERATE",
+    "cwe_ids": [
+     "CWE-67"
+    ],
+    "github_reviewed_at": "2025-12-02T00:27:38Z"
+   },
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-hgf8-39gv-g3f2"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66221"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/4b833376a45c323a189cd11d2362bcffdb1c0c13"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/pallets/werkzeug"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/releases/tag/3.1.4"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.1.4"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "0.1",
+      "0.10",
+      "0.10.1",
+      "0.10.2",
+      "0.10.3",
+      "0.10.4",
+      "0.11",
+      "0.11.1",
+      "0.11.10",
+      "0.11.11",
+      "0.11.12",
+      "0.11.13",
+      "0.11.14",
+      "0.11.15",
+      "0.11.2",
+      "0.11.3",
+      "0.11.4",
+      "0.11.5",
+      "0.11.6",
+      "0.11.7",
+      "0.11.8",
+      "0.11.9",
+      "0.12",
+      "0.12.1",
+      "0.12.2",
+      "0.13",
+      "0.14",
+      "0.14.1",
+      "0.15.0",
+      "0.15.1",
+      "0.15.2",
+      "0.15.3",
+      "0.15.4",
+      "0.15.5",
+      "0.15.6",
+      "0.16.0",
+      "0.16.1",
+      "0.2",
+      "0.3",
+      "0.3.1",
+      "0.4",
+      "0.4.1",
+      "0.5",
+      "0.5.1",
+      "0.6",
+      "0.6.1",
+      "0.6.2",
+      "0.7",
+      "0.7.1",
+      "0.7.2",
+      "0.8",
+      "0.8.1",
+      "0.8.2",
+      "0.8.3",
+      "0.9",
+      "0.9.1",
+      "0.9.2",
+      "0.9.3",
+      "0.9.4",
+      "0.9.5",
+      "0.9.6",
+      "1.0.0",
+      "1.0.0rc1",
+      "1.0.1",
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7",
+      "2.3.8",
+      "3.0.0",
+      "3.0.1",
+      "3.0.2",
+      "3.0.3",
+      "3.0.4",
+      "3.0.5",
+      "3.0.6",
+      "3.1.0",
+      "3.1.1",
+      "3.1.2",
+      "3.1.3"
+     ],
+     "database_specific": {
+      "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2025/12/GHSA-hgf8-39gv-g3f2/GHSA-hgf8-39gv-g3f2.json"
+     }
+    }
+   ],
+   "schema_version": "1.7.3",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hrfv-mqp8-q5rw",
+   "summary": "Werkzeug DoS: High resource usage when parsing multipart/form-data containing a large part with CR/LF character at the beginning",
+   "details": "Werkzeug multipart data parser needs to find a boundary that may be between consecutive chunks. That's why parsing is based on looking for newline characters. Unfortunately, code looking for partial boundary in the buffer is written inefficiently, so if we upload a file that starts with CR or LF and then is followed by megabytes of data without these characters: all of these bytes are appended chunk by chunk into internal bytearray and lookup for boundary is performed on growing buffer.\n\nThis allows an attacker to cause a denial of service by sending crafted multipart data to an endpoint that will parse it. The amount of CPU time required can block worker processes from handling legitimate requests. The amount of RAM required can trigger an out of memory kill of the process. If many concurrent requests are sent continuously, this can exhaust or kill all available workers.",
+   "aliases": [
+    "CVE-2023-46136",
+    "PYSEC-2023-221"
+   ],
+   "modified": "2026-05-20T22:30:15.619134345Z",
+   "published": "2023-10-25T14:22:59Z",
+   "related": [
+    "CGA-q6f7-x3w6-52gc"
+   ],
+   "database_specific": {
+    "severity": "MODERATE",
+    "github_reviewed": true,
+    "github_reviewed_at": "2023-10-25T14:22:59Z",
+    "nvd_published_at": "2023-10-25T18:17:36Z",
+    "cwe_ids": [
+     "CWE-400",
+     "CWE-787"
+    ]
+   },
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-hrfv-mqp8-q5rw"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-46136"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/b1916c0c083e0be1c9d887ee2f3d696922bfc5c1"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/cbb446fdcada7685fce936ded01b76c08dbd6eb5"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/f2300208d5e2a5076cbbb4c2aad71096fd040ef9"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/f3c803b3ade485a45f12b6d6617595350c0f03e2"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/pallets/werkzeug"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pypa/advisory-database/tree/main/vulns/werkzeug/PYSEC-2023-221.yaml"
+    },
+    {
+     "type": "WEB",
+     "url": "https://security.netapp.com/advisory/ntap-20231124-0008"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "3.0.0"
+        },
+        {
+         "fixed": "3.0.1"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "3.0.0"
+     ],
+     "database_specific": {
+      "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-hrfv-mqp8-q5rw/GHSA-hrfv-mqp8-q5rw.json"
+     }
+    },
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0rc1"
+        },
+        {
+         "fixed": "2.3.8"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7"
+     ],
+     "database_specific": {
+      "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2023/10/GHSA-hrfv-mqp8-q5rw/GHSA-hrfv-mqp8-q5rw.json"
+     }
+    }
+   ],
+   "schema_version": "1.7.5",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    }
+   ]
+  },
+  {
+   "id": "GHSA-q34m-jh98-gwm2",
+   "summary": "Werkzeug possible resource exhaustion when parsing file data in forms",
+   "details": "Applications using Werkzeug to parse `multipart/form-data` requests are vulnerable to resource exhaustion. A specially crafted form body can bypass the `Request.max_form_memory_size` setting.\n\n\nThe `Request.max_content_length` setting, as well as resource limits provided by deployment software and platforms, are also available to limit the resources used during a request. This vulnerability does not affect those settings. All three types of limits should be considered and set appropriately when deploying an application.",
+   "aliases": [
+    "CVE-2024-49767",
+    "PYSEC-2026-1860",
+    "PYSEC-2026-3417"
+   ],
+   "modified": "2026-07-13T16:43:34.482065524Z",
+   "published": "2024-10-25T19:44:43Z",
+   "related": [
+    "CGA-h8v7-4923-8jff"
+   ],
+   "database_specific": {
+    "cwe_ids": [
+     "CWE-400"
+    ],
+    "severity": "MODERATE",
+    "github_reviewed": true,
+    "github_reviewed_at": "2024-10-25T19:44:43Z",
+    "nvd_published_at": "2024-10-25T20:15:04Z"
+   },
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-q34m-jh98-gwm2"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-49767"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/quart/commit/5e78c4169b8eb66b91ead3e62d44721b9e1644ee"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/quart/commit/abb04a512496206de279225340ed022852fbf51f"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/50cfeebcb0727e18cc52ffbeb125f4a66551179b"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/cbb446fdcada7685fce936ded01b76c08dbd6eb5"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/pallets/werkzeug"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/releases/tag/3.0.6"
+    },
+    {
+     "type": "WEB",
+     "url": "https://security.netapp.com/advisory/ntap-20250103-0007"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0rc1"
+        },
+        {
+         "fixed": "3.0.6"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7",
+      "2.3.8",
+      "3.0.0",
+      "3.0.1",
+      "3.0.2",
+      "3.0.3",
+      "3.0.4",
+      "3.0.5"
+     ],
+     "database_specific": {
+      "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2024/10/GHSA-q34m-jh98-gwm2/GHSA-q34m-jh98-gwm2.json",
+      "last_known_affected_version_range": "<= 3.0.5"
+     }
+    },
+    {
+     "package": {
+      "name": "quart",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/quart"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "0.20.0"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "0.1.0",
+      "0.10.0",
+      "0.11.0",
+      "0.11.1",
+      "0.11.2",
+      "0.11.3",
+      "0.11.4",
+      "0.11.5",
+      "0.12.0",
+      "0.13.0",
+      "0.13.1",
+      "0.14.0",
+      "0.14.1",
+      "0.15.0",
+      "0.15.1",
+      "0.16.0",
+      "0.16.1",
+      "0.16.2",
+      "0.16.3",
+      "0.17.0",
+      "0.18.0",
+      "0.18.1",
+      "0.18.2",
+      "0.18.3",
+      "0.18.4",
+      "0.19.0",
+      "0.19.1",
+      "0.19.2",
+      "0.19.3",
+      "0.19.4",
+      "0.19.5",
+      "0.19.6",
+      "0.19.7",
+      "0.19.8",
+      "0.19.9",
+      "0.2.0",
+      "0.3.0",
+      "0.3.1",
+      "0.4.0",
+      "0.4.1",
+      "0.5.0",
+      "0.6.0",
+      "0.6.1",
+      "0.6.10",
+      "0.6.11",
+      "0.6.12",
+      "0.6.13",
+      "0.6.14",
+      "0.6.15",
+      "0.6.2",
+      "0.6.3",
+      "0.6.4",
+      "0.6.5",
+      "0.6.6",
+      "0.6.7",
+      "0.6.8",
+      "0.6.9",
+      "0.7.0",
+      "0.7.1",
+      "0.7.2",
+      "0.8.0",
+      "0.8.1",
+      "0.9.0",
+      "0.9.1"
+     ],
+     "database_specific": {
+      "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2024/10/GHSA-q34m-jh98-gwm2/GHSA-q34m-jh98-gwm2.json"
+     }
+    }
+   ],
+   "schema_version": "1.7.5",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2023-221",
+   "details": "Werkzeug is a comprehensive WSGI web application library. If an upload of a file that starts with CR or LF and then is followed by megabytes of data without these characters: all of these bytes are appended chunk by chunk into internal bytearray and lookup for boundary is performed on growing buffer. This allows an attacker to cause a denial of service by sending crafted multipart data to an endpoint that will parse it. The amount of CPU time required can block worker processes from handling legitimate requests. This vulnerability has been patched in version 3.0.1.",
+   "aliases": [
+    "CVE-2023-46136",
+    "GHSA-hrfv-mqp8-q5rw"
+   ],
+   "modified": "2023-11-08T18:38:34.170214Z",
+   "published": "2023-10-25T18:17:00Z",
+   "references": [
+    {
+     "type": "FIX",
+     "url": "https://github.com/pallets/werkzeug/commit/f3c803b3ade485a45f12b6d6617595350c0f03e2"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-hrfv-mqp8-q5rw"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "GIT",
+       "repo": "https://github.com/pallets/werkzeug",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "f3c803b3ade485a45f12b6d6617595350c0f03e2"
+        },
+        {
+         "fixed": "f2300208d5e2a5076cbbb4c2aad71096fd040ef9"
+        }
+       ]
+      },
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "2.3.8"
+        },
+        {
+         "introduced": "3.0.0"
+        },
+        {
+         "fixed": "3.0.1"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "0.1",
+      "0.10",
+      "0.10.1",
+      "0.10.2",
+      "0.10.3",
+      "0.10.4",
+      "0.11",
+      "0.11.1",
+      "0.11.10",
+      "0.11.11",
+      "0.11.12",
+      "0.11.13",
+      "0.11.14",
+      "0.11.15",
+      "0.11.2",
+      "0.11.3",
+      "0.11.4",
+      "0.11.5",
+      "0.11.6",
+      "0.11.7",
+      "0.11.8",
+      "0.11.9",
+      "0.12",
+      "0.12.1",
+      "0.12.2",
+      "0.13",
+      "0.14",
+      "0.14.1",
+      "0.15.0",
+      "0.15.1",
+      "0.15.2",
+      "0.15.3",
+      "0.15.4",
+      "0.15.5",
+      "0.15.6",
+      "0.16.0",
+      "0.16.1",
+      "0.2",
+      "0.3",
+      "0.3.1",
+      "0.4",
+      "0.4.1",
+      "0.5",
+      "0.5.1",
+      "0.6",
+      "0.6.1",
+      "0.6.2",
+      "0.7",
+      "0.7.1",
+      "0.7.2",
+      "0.8",
+      "0.8.1",
+      "0.8.2",
+      "0.8.3",
+      "0.9",
+      "0.9.1",
+      "0.9.2",
+      "0.9.3",
+      "0.9.4",
+      "0.9.5",
+      "0.9.6",
+      "1.0.0",
+      "1.0.0rc1",
+      "1.0.1",
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7",
+      "3.0.0"
+     ],
+     "database_specific": {
+      "source": "https://github.com/pypa/advisory-database/blob/main/vulns/werkzeug/PYSEC-2023-221.yaml"
+     }
+    }
+   ],
+   "schema_version": "1.7.3",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-2043",
+   "summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+   "details": "The debugger in affected versions of Werkzeug can allow an attacker to execute code on a developer's machine under some circumstances. This requires the attacker to get the developer to interact with a domain and subdomain they control, and enter the debugger PIN, but if they are successful it allows access to the debugger even if it is only running on localhost. This also requires the attacker to guess a URL in the developer's application that will trigger the debugger.",
+   "aliases": [
+    "CVE-2024-34069",
+    "GHSA-2g68-c3qc-8985"
+   ],
+   "modified": "2026-07-07T17:47:56.449875668Z",
+   "published": "2026-07-07T11:45:41.944642Z",
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-2g68-c3qc-8985"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-34069"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/3386395b24c7371db11a5b8eaac0c91da5362692"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/pallets/werkzeug"
+    },
+    {
+     "type": "WEB",
+     "url": "https://lists.debian.org/debian-lts-announce/2025/02/msg00026.html"
+    },
+    {
+     "type": "WEB",
+     "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/H4SH32AM3CTPMAAEOIDAN7VU565LO4IR"
+    },
+    {
+     "type": "WEB",
+     "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/HFERFN7PINV4MOGMGA3DPIXJPDCYOEJZ"
+    },
+    {
+     "type": "WEB",
+     "url": "https://security.netapp.com/advisory/ntap-20240614-0004"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://pypi.org/project/werkzeug"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://github.com/advisories/GHSA-2g68-c3qc-8985"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.0.3"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "0.1",
+      "0.10",
+      "0.10.1",
+      "0.10.2",
+      "0.10.3",
+      "0.10.4",
+      "0.11",
+      "0.11.1",
+      "0.11.10",
+      "0.11.11",
+      "0.11.12",
+      "0.11.13",
+      "0.11.14",
+      "0.11.15",
+      "0.11.2",
+      "0.11.3",
+      "0.11.4",
+      "0.11.5",
+      "0.11.6",
+      "0.11.7",
+      "0.11.8",
+      "0.11.9",
+      "0.12",
+      "0.12.1",
+      "0.12.2",
+      "0.13",
+      "0.14",
+      "0.14.1",
+      "0.15.0",
+      "0.15.1",
+      "0.15.2",
+      "0.15.3",
+      "0.15.4",
+      "0.15.5",
+      "0.15.6",
+      "0.16.0",
+      "0.16.1",
+      "0.2",
+      "0.3",
+      "0.3.1",
+      "0.4",
+      "0.4.1",
+      "0.5",
+      "0.5.1",
+      "0.6",
+      "0.6.1",
+      "0.6.2",
+      "0.7",
+      "0.7.1",
+      "0.7.2",
+      "0.8",
+      "0.8.1",
+      "0.8.2",
+      "0.8.3",
+      "0.9",
+      "0.9.1",
+      "0.9.2",
+      "0.9.3",
+      "0.9.4",
+      "0.9.5",
+      "0.9.6",
+      "1.0.0",
+      "1.0.0rc1",
+      "1.0.1",
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7",
+      "2.3.8",
+      "3.0.0",
+      "3.0.1",
+      "3.0.2"
+     ],
+     "database_specific": {
+      "source": "https://github.com/pypa/advisory-database/blob/main/vulns/werkzeug/PYSEC-2026-2043.yaml"
+     }
+    }
+   ],
+   "schema_version": "1.7.5",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-2044",
+   "summary": " Werkzeug safe_join() allows Windows special device names with compound extensions",
+   "details": "Werkzeug's `safe_join` function allows path segments with Windows device names that have file extensions or trailing spaces. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in every directory. Windows still accepts them with any file extension, such as `CON.txt`, or trailing spaces such as `CON `.\n\nThis was previously reported as https://github.com/pallets/werkzeug/security/advisories/GHSA-hgf8-39gv-g3f2, but the fix failed to account for compound extensions such as `CON.txt.html` or trailing spaces. It also missed some additional special names.\n\n`send_from_directory` uses `safe_join` to safely serve files at user-specified paths under a directory. If the application is running on Windows, and the requested path ends with a special device name, the file will be opened successfully, but reading will hang indefinitely.",
+   "aliases": [
+    "CVE-2026-21860",
+    "GHSA-87hc-h4r5-73f7"
+   ],
+   "modified": "2026-07-07T17:47:56.418445755Z",
+   "published": "2026-07-07T16:03:17.057343Z",
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-87hc-h4r5-73f7"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21860"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/7ae1d254e04a0c33e241ac1cca4783ce6c875ca3"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/pallets/werkzeug"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://pypi.org/project/werkzeug"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://github.com/advisories/GHSA-87hc-h4r5-73f7"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.1.5"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "0.1",
+      "0.10",
+      "0.10.1",
+      "0.10.2",
+      "0.10.3",
+      "0.10.4",
+      "0.11",
+      "0.11.1",
+      "0.11.10",
+      "0.11.11",
+      "0.11.12",
+      "0.11.13",
+      "0.11.14",
+      "0.11.15",
+      "0.11.2",
+      "0.11.3",
+      "0.11.4",
+      "0.11.5",
+      "0.11.6",
+      "0.11.7",
+      "0.11.8",
+      "0.11.9",
+      "0.12",
+      "0.12.1",
+      "0.12.2",
+      "0.13",
+      "0.14",
+      "0.14.1",
+      "0.15.0",
+      "0.15.1",
+      "0.15.2",
+      "0.15.3",
+      "0.15.4",
+      "0.15.5",
+      "0.15.6",
+      "0.16.0",
+      "0.16.1",
+      "0.2",
+      "0.3",
+      "0.3.1",
+      "0.4",
+      "0.4.1",
+      "0.5",
+      "0.5.1",
+      "0.6",
+      "0.6.1",
+      "0.6.2",
+      "0.7",
+      "0.7.1",
+      "0.7.2",
+      "0.8",
+      "0.8.1",
+      "0.8.2",
+      "0.8.3",
+      "0.9",
+      "0.9.1",
+      "0.9.2",
+      "0.9.3",
+      "0.9.4",
+      "0.9.5",
+      "0.9.6",
+      "1.0.0",
+      "1.0.0rc1",
+      "1.0.1",
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7",
+      "2.3.8",
+      "3.0.0",
+      "3.0.1",
+      "3.0.2",
+      "3.0.3",
+      "3.0.4",
+      "3.0.5",
+      "3.0.6",
+      "3.1.0",
+      "3.1.1",
+      "3.1.2",
+      "3.1.3",
+      "3.1.4"
+     ],
+     "database_specific": {
+      "source": "https://github.com/pypa/advisory-database/blob/main/vulns/werkzeug/PYSEC-2026-2044.yaml"
+     }
+    }
+   ],
+   "schema_version": "1.7.5",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    },
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-2045",
+   "summary": "Werkzeug safe_join not safe on Windows",
+   "details": "On Python < 3.11 on Windows, `os.path.isabs()` does not catch UNC paths like `//server/share`. Werkzeug's `safe_join()` relies on this check, and so can produce a path that is not safe, potentially allowing unintended access to data. Applications using Python >= 3.11, or not using Windows, are not vulnerable.",
+   "aliases": [
+    "CVE-2024-49766",
+    "GHSA-f9vj-2wh5-fj8j"
+   ],
+   "modified": "2026-07-07T17:47:56.415783418Z",
+   "published": "2026-07-07T14:34:43.390514Z",
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-f9vj-2wh5-fj8j"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-49766"
+    },
+    {
+     "type": "FIX",
+     "url": "https://github.com/pallets/werkzeug/commit/2767bcb10a7dd1c297d812cc5e6d11a474c1f092"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/pallets/werkzeug"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/releases/tag/3.0.6"
+    },
+    {
+     "type": "WEB",
+     "url": "https://security.netapp.com/advisory/ntap-20250131-0005"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://pypi.org/project/werkzeug"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://github.com/advisories/GHSA-f9vj-2wh5-fj8j"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.0.6"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "0.1",
+      "0.10",
+      "0.10.1",
+      "0.10.2",
+      "0.10.3",
+      "0.10.4",
+      "0.11",
+      "0.11.1",
+      "0.11.10",
+      "0.11.11",
+      "0.11.12",
+      "0.11.13",
+      "0.11.14",
+      "0.11.15",
+      "0.11.2",
+      "0.11.3",
+      "0.11.4",
+      "0.11.5",
+      "0.11.6",
+      "0.11.7",
+      "0.11.8",
+      "0.11.9",
+      "0.12",
+      "0.12.1",
+      "0.12.2",
+      "0.13",
+      "0.14",
+      "0.14.1",
+      "0.15.0",
+      "0.15.1",
+      "0.15.2",
+      "0.15.3",
+      "0.15.4",
+      "0.15.5",
+      "0.15.6",
+      "0.16.0",
+      "0.16.1",
+      "0.2",
+      "0.3",
+      "0.3.1",
+      "0.4",
+      "0.4.1",
+      "0.5",
+      "0.5.1",
+      "0.6",
+      "0.6.1",
+      "0.6.2",
+      "0.7",
+      "0.7.1",
+      "0.7.2",
+      "0.8",
+      "0.8.1",
+      "0.8.2",
+      "0.8.3",
+      "0.9",
+      "0.9.1",
+      "0.9.2",
+      "0.9.3",
+      "0.9.4",
+      "0.9.5",
+      "0.9.6",
+      "1.0.0",
+      "1.0.0rc1",
+      "1.0.1",
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7",
+      "2.3.8",
+      "3.0.0",
+      "3.0.1",
+      "3.0.2",
+      "3.0.3",
+      "3.0.4",
+      "3.0.5"
+     ],
+     "database_specific": {
+      "source": "https://github.com/pypa/advisory-database/blob/main/vulns/werkzeug/PYSEC-2026-2045.yaml"
+     }
+    }
+   ],
+   "schema_version": "1.7.5",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-2046",
+   "summary": "Werkzeug safe_join() allows Windows special device names",
+   "details": "Werkzeug's `safe_join` function allows path segments with Windows device names. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in every directory. `send_from_directory` uses `safe_join` to safely serve files at user-specified paths under a directory. If the application is running on Windows, and the requested path ends with a special device name, the file will be opened successfully, but reading will hang indefinitely.",
+   "aliases": [
+    "CVE-2025-66221",
+    "GHSA-hgf8-39gv-g3f2"
+   ],
+   "modified": "2026-07-07T17:47:56.418201869Z",
+   "published": "2026-07-07T16:03:11.673679Z",
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-hgf8-39gv-g3f2"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66221"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/4b833376a45c323a189cd11d2362bcffdb1c0c13"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/pallets/werkzeug"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/releases/tag/3.1.4"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://pypi.org/project/werkzeug"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://github.com/advisories/GHSA-hgf8-39gv-g3f2"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.1.4"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "0.1",
+      "0.10",
+      "0.10.1",
+      "0.10.2",
+      "0.10.3",
+      "0.10.4",
+      "0.11",
+      "0.11.1",
+      "0.11.10",
+      "0.11.11",
+      "0.11.12",
+      "0.11.13",
+      "0.11.14",
+      "0.11.15",
+      "0.11.2",
+      "0.11.3",
+      "0.11.4",
+      "0.11.5",
+      "0.11.6",
+      "0.11.7",
+      "0.11.8",
+      "0.11.9",
+      "0.12",
+      "0.12.1",
+      "0.12.2",
+      "0.13",
+      "0.14",
+      "0.14.1",
+      "0.15.0",
+      "0.15.1",
+      "0.15.2",
+      "0.15.3",
+      "0.15.4",
+      "0.15.5",
+      "0.15.6",
+      "0.16.0",
+      "0.16.1",
+      "0.2",
+      "0.3",
+      "0.3.1",
+      "0.4",
+      "0.4.1",
+      "0.5",
+      "0.5.1",
+      "0.6",
+      "0.6.1",
+      "0.6.2",
+      "0.7",
+      "0.7.1",
+      "0.7.2",
+      "0.8",
+      "0.8.1",
+      "0.8.2",
+      "0.8.3",
+      "0.9",
+      "0.9.1",
+      "0.9.2",
+      "0.9.3",
+      "0.9.4",
+      "0.9.5",
+      "0.9.6",
+      "1.0.0",
+      "1.0.0rc1",
+      "1.0.1",
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7",
+      "2.3.8",
+      "3.0.0",
+      "3.0.1",
+      "3.0.2",
+      "3.0.3",
+      "3.0.4",
+      "3.0.5",
+      "3.0.6",
+      "3.1.0",
+      "3.1.1",
+      "3.1.2",
+      "3.1.3"
+     ],
+     "database_specific": {
+      "source": "https://github.com/pypa/advisory-database/blob/main/vulns/werkzeug/PYSEC-2026-2046.yaml"
+     }
+    }
+   ],
+   "schema_version": "1.7.5",
+   "severity": [
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-2320",
+   "details": "Werkzeug is a comprehensive WSGI web application library. Versions 3.1.5 and below, the safe_join function allows Windows device names as filenames if preceded by other path segments. This was previously reported as GHSA-hgf8-39gv-g3f2, but the added filtering failed to account for the fact that safe_join accepts paths with multiple segments, such as example/NUL. The function send_from_directory uses safe_join to safely serve files at user-specified paths under a directory. If the application is running on Windows, and the requested path ends with a special device name, the file will be opened successfully, but reading will hang indefinitely. This issue has been fixed in version 3.1.6.",
+   "aliases": [
+    "CVE-2026-27199",
+    "GHSA-29vq-49wr-vm6x"
+   ],
+   "modified": "2026-07-13T07:15:48.093424944Z",
+   "published": "2026-02-21T06:17:00.710Z",
+   "references": [
+    {
+     "type": "ADVISORY",
+     "url": "https://github.com/pallets/werkzeug/releases/tag/3.1.6"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-29vq-49wr-vm6x"
+    },
+    {
+     "type": "FIX",
+     "url": "https://github.com/pallets/werkzeug/commit/f407712fdc60a09c2b3f4fe7db557703e5d9338d"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "3.1.6"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "0.1",
+      "0.10",
+      "0.10.1",
+      "0.10.2",
+      "0.10.3",
+      "0.10.4",
+      "0.11",
+      "0.11.1",
+      "0.11.10",
+      "0.11.11",
+      "0.11.12",
+      "0.11.13",
+      "0.11.14",
+      "0.11.15",
+      "0.11.2",
+      "0.11.3",
+      "0.11.4",
+      "0.11.5",
+      "0.11.6",
+      "0.11.7",
+      "0.11.8",
+      "0.11.9",
+      "0.12",
+      "0.12.1",
+      "0.12.2",
+      "0.13",
+      "0.14",
+      "0.14.1",
+      "0.15.0",
+      "0.15.1",
+      "0.15.2",
+      "0.15.3",
+      "0.15.4",
+      "0.15.5",
+      "0.15.6",
+      "0.16.0",
+      "0.16.1",
+      "0.2",
+      "0.3",
+      "0.3.1",
+      "0.4",
+      "0.4.1",
+      "0.5",
+      "0.5.1",
+      "0.6",
+      "0.6.1",
+      "0.6.2",
+      "0.7",
+      "0.7.1",
+      "0.7.2",
+      "0.8",
+      "0.8.1",
+      "0.8.2",
+      "0.8.3",
+      "0.9",
+      "0.9.1",
+      "0.9.2",
+      "0.9.3",
+      "0.9.4",
+      "0.9.5",
+      "0.9.6",
+      "1.0.0",
+      "1.0.0rc1",
+      "1.0.1",
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7",
+      "2.3.8",
+      "3.0.0",
+      "3.0.1",
+      "3.0.2",
+      "3.0.3",
+      "3.0.4",
+      "3.0.5",
+      "3.0.6",
+      "3.1.0",
+      "3.1.1",
+      "3.1.2",
+      "3.1.3",
+      "3.1.4",
+      "3.1.5"
+     ],
+     "ecosystem_specific": {},
+     "database_specific": {
+      "source": "https://github.com/pypa/advisory-database/blob/main/vulns/werkzeug/PYSEC-2026-2320.yaml"
+     }
+    }
+   ],
+   "schema_version": "1.7.5",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    }
+   ]
+  },
+  {
+   "id": "PYSEC-2026-3417",
+   "summary": "Werkzeug possible resource exhaustion when parsing file data in forms",
+   "details": "Applications using Werkzeug to parse `multipart/form-data` requests are vulnerable to resource exhaustion. A specially crafted form body can bypass the `Request.max_form_memory_size` setting.\n\n\nThe `Request.max_content_length` setting, as well as resource limits provided by deployment software and platforms, are also available to limit the resources used during a request. This vulnerability does not affect those settings. All three types of limits should be considered and set appropriately when deploying an application.",
+   "aliases": [
+    "CVE-2024-49767",
+    "GHSA-q34m-jh98-gwm2",
+    "PYSEC-2026-1860"
+   ],
+   "modified": "2026-07-13T16:43:34.482065524Z",
+   "published": "2026-07-13T14:36:32.817473Z",
+   "references": [
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-q34m-jh98-gwm2"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-49767"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/quart/commit/5e78c4169b8eb66b91ead3e62d44721b9e1644ee"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/quart/commit/abb04a512496206de279225340ed022852fbf51f"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/50cfeebcb0727e18cc52ffbeb125f4a66551179b"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/commit/cbb446fdcada7685fce936ded01b76c08dbd6eb5"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://github.com/pallets/werkzeug"
+    },
+    {
+     "type": "WEB",
+     "url": "https://github.com/pallets/werkzeug/releases/tag/3.0.6"
+    },
+    {
+     "type": "WEB",
+     "url": "https://security.netapp.com/advisory/ntap-20250103-0007"
+    },
+    {
+     "type": "PACKAGE",
+     "url": "https://pypi.org/project/werkzeug"
+    },
+    {
+     "type": "ADVISORY",
+     "url": "https://github.com/advisories/GHSA-q34m-jh98-gwm2"
+    }
+   ],
+   "affected": [
+    {
+     "package": {
+      "name": "werkzeug",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/werkzeug"
+     },
+     "ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "2.0.0rc1"
+        },
+        {
+         "fixed": "3.0.6"
+        }
+       ]
+      }
+     ],
+     "versions": [
+      "2.0.0",
+      "2.0.0rc1",
+      "2.0.0rc2",
+      "2.0.0rc3",
+      "2.0.0rc4",
+      "2.0.0rc5",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.1.0",
+      "2.1.1",
+      "2.1.2",
+      "2.2.0",
+      "2.2.0a1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.3.0",
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5",
+      "2.3.6",
+      "2.3.7",
+      "2.3.8",
+      "3.0.0",
+      "3.0.1",
+      "3.0.2",
+      "3.0.3",
+      "3.0.4",
+      "3.0.5"
+     ],
+     "database_specific": {
+      "source": "https://github.com/pypa/advisory-database/blob/main/vulns/werkzeug/PYSEC-2026-3417.yaml"
+     }
+    }
+   ],
+   "schema_version": "1.7.5",
+   "severity": [
+    {
+     "type": "CVSS_V3",
+     "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    {
+     "type": "CVSS_V4",
+     "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+    }
+   ]
+  }
+ ]
+}

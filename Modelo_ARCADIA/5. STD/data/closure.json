@@ -1,0 +1,215 @@
+{
+  "generated_at": "2026-07-19T15:53:50.746907+00:00",
+  "components": {
+    "debian_linux": {
+      "component": "debian_linux",
+      "version": "12",
+      "origin": "os:declared",
+      "scope_tier": "stack_derived",
+      "cpe": "cpe:2.3:o:debian:debian_linux:12:*:*:*:*:*:*:*",
+      "pa_ref": "SW_OS_003 (Raspberry Pi OS / Debian 12 Bookworm, space segment)"
+    },
+    "gnuradio@PC_002": {
+      "component": "gnuradio",
+      "version": "3.10",
+      "origin": "pa:declared_software",
+      "scope_tier": "stack_derived",
+      "pa": "PC_002",
+      "la": "LC_TCP_SND_001",
+      "node": "PN_GROUND",
+      "cpe": "cpe:2.3:a:gnuradio:gnu_radio:3.10.0:*:*:*:*:*:*:*",
+      "pypi": false
+    },
+    "gnuradio@PC_006": {
+      "component": "gnuradio",
+      "version": "3.10",
+      "origin": "pa:declared_software",
+      "scope_tier": "stack_derived",
+      "pa": "PC_006",
+      "la": "LC_NOISE_001",
+      "node": "PN_CHANNEL",
+      "cpe": "cpe:2.3:a:gnuradio:gnu_radio:3.10.0:*:*:*:*:*:*:*",
+      "pypi": false
+    },
+    "gnuradio@PC_007": {
+      "component": "gnuradio",
+      "version": "3.10",
+      "origin": "pa:declared_software",
+      "scope_tier": "stack_derived",
+      "pa": "PC_007",
+      "la": "LC_TCP_RX_001",
+      "node": "PN_SPACE",
+      "cpe": "cpe:2.3:a:gnuradio:gnu_radio:3.10.0:*:*:*:*:*:*:*",
+      "pypi": false
+    },
+    "grafana@PC_012": {
+      "component": "grafana",
+      "version": "10.2",
+      "origin": "pa:declared_software",
+      "scope_tier": "stack_derived",
+      "pa": "PC_012",
+      "la": "LC_PERF_001",
+      "node": "PN_MONITORING",
+      "cpe": "cpe:2.3:a:grafana:grafana:10.2.0:*:*:*:*:*:*:*",
+      "pypi": false
+    },
+    "influxdb@PC_011": {
+      "component": "influxdb",
+      "version": "2.7",
+      "origin": "pa:declared_software",
+      "scope_tier": "stack_derived",
+      "pa": "PC_011",
+      "la": "LC_TELEM_001",
+      "node": "PN_MONITORING",
+      "cpe": "cpe:2.3:a:influxdata:influxdb:2.7.0:*:*:*:*:*:*:*",
+      "pypi": false
+    },
+    "numpy@PC_008": {
+      "component": "numpy",
+      "version": "1.24.0",
+      "origin": "pa:declared_software",
+      "scope_tier": "stack_derived",
+      "pa": "PC_008",
+      "la": "LC_DEC_001",
+      "node": "PN_SPACE",
+      "cpe": null,
+      "pypi": true,
+      "evidence_files": [
+        "modules\\communication_channel\\space_environment_simulator.py"
+      ]
+    },
+    "pycryptodome@PC_004": {
+      "component": "pycryptodome",
+      "version": "3.19.0",
+      "origin": "pa:declared_software",
+      "scope_tier": "stack_derived",
+      "pa": "PC_004",
+      "la": "LC_INTEG_VAL_001",
+      "node": "PN_GROUND",
+      "cpe": null,
+      "pypi": true
+    },
+    "pycryptodome@PC_010": {
+      "component": "pycryptodome",
+      "version": "3.18.0",
+      "origin": "pa:declared_software",
+      "scope_tier": "stack_derived",
+      "pa": "PC_010",
+      "la": "LC_INTEG_CHK_001",
+      "node": "PN_SPACE",
+      "cpe": null,
+      "pypi": true
+    },
+    "python@PC_001": {
+      "component": "python",
+      "version": "3.11",
+      "origin": "pa:declared_software",
+      "scope_tier": "stack_derived",
+      "pa": "PC_001",
+      "la": "LC_ENC_001",
+      "node": "PN_GROUND",
+      "cpe": "cpe:2.3:a:python:python:3.11.7:*:*:*:*:*:*:*",
+      "pypi": false
+    },
+    "reedsolo@PC_003": {
+      "component": "reedsolo",
+      "version": "1.7",
+      "origin": "pa:declared_software",
+      "scope_tier": "stack_derived",
+      "pa": "PC_003",
+      "la": "LC_FRAG_001",
+      "node": "PN_GROUND",
+      "cpe": null,
+      "pypi": true,
+      "evidence_files": [
+        "03_space_simulator\\backend\\blackbox\\ground_station_module.py",
+        "03_space_simulator\\backend\\blackbox\\space_segment_blackbox.py",
+        "03_space_simulator\\steganography\\rs_codec.py"
+      ]
+    },
+    "reedsolo@PC_009": {
+      "component": "reedsolo",
+      "version": "1.7",
+      "origin": "pa:declared_software",
+      "scope_tier": "stack_derived",
+      "pa": "PC_009",
+      "la": "LC_REASM_001",
+      "node": "PN_SPACE",
+      "cpe": null,
+      "pypi": true,
+      "evidence_files": [
+        "03_space_simulator\\backend\\blackbox\\ground_station_module.py",
+        "03_space_simulator\\backend\\blackbox\\space_segment_blackbox.py",
+        "03_space_simulator\\steganography\\rs_codec.py"
+      ]
+    },
+    "skyfield@PC_005": {
+      "component": "skyfield",
+      "version": "1.46",
+      "origin": "pa:declared_software",
+      "scope_tier": "stack_derived",
+      "pa": "PC_005",
+      "la": "LC_CHAN_001",
+      "node": "PN_CHANNEL",
+      "cpe": null,
+      "pypi": true
+    },
+    "ubuntu_linux": {
+      "component": "ubuntu_linux",
+      "version": "22.04",
+      "origin": "os:declared",
+      "scope_tier": "stack_derived",
+      "cpe": "cpe:2.3:o:canonical:ubuntu_linux:22.04:*:*:*:lts:*:*:*",
+      "pa_ref": "SW_OS_002 (Ubuntu 22.04 LTS, ground/channel segments)"
+    }
+  },
+  "counts": {
+    "total": 14,
+    "by_scope_tier": {
+      "stack_derived": 14
+    }
+  },
+  "exclusions": [
+    {
+      "path": "01_academic_research/SLR_PRISMA/requirements.txt",
+      "reason": "Ferramentaria de pesquisa (jupyter, tornado, pandas) usada na revisao sistematica; nao integra o sistema modelado no ARCADIA."
+    },
+    {
+      "path": "03_space_simulator/backend/requirements.txt",
+      "resolved_packages": 27,
+      "reason": "Closure do APARATO EXPERIMENTAL (API FastAPI de instrumentacao), nao do sistema modelado. O PA (02_Physical_Components.md) declara a pilha do sistema por componente fisico -- e ela que compoe o corpus. Mesmo criterio da exclusao da ferramentaria da SLR."
+    },
+    {
+      "set": "representative_cots",
+      "components": [
+        "aiohttp",
+        "certifi",
+        "cryptography",
+        "curl",
+        "django",
+        "ecdsa",
+        "flask",
+        "gitpython",
+        "glibc",
+        "gunicorn",
+        "jinja2",
+        "netty",
+        "openssl",
+        "pillow",
+        "python",
+        "requests",
+        "scikit-learn",
+        "setuptools",
+        "tornado",
+        "urllib3",
+        "werkzeug",
+        "xz-utils"
+      ],
+      "reason": "Pilha COTS representativa removida do corpus em 2026-07-19. A decisao (b) do autor os manteve quando a alternativa era o closure do aparato experimental; o levantamento do PA real (PC_001..PC_012) mudou a premissa -- o PA declara sua propria pilha por componente fisico e nenhum destes aparece nela. Alocar CVEs a componentes ausentes do modelo contradiria a rastreabilidade que o STD demonstra. Remocao auditavel e reversivel: a lista permanece em REMOVED_COTS no pipeline."
+    }
+  ],
+  "import_gaps": {
+    "$comment": "Pacotes importados no codigo dos segmentos que o PA NAO declara. Sao lacuna de modelagem a resolver no PA, nao componentes do corpus -- registrados para nao sumirem.",
+    "packages": {}
+  }
+}
